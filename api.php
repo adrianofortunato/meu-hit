@@ -13,12 +13,12 @@ try {
         case 'link':     [$tipo, $id] = lerLink($p['link'] ?? ''); $r = ['tipo' => $tipo, 'id' => $id]; break;
         case 'musica':   $r = buscarMusica(lerLink('spotify:track:' . ($p['id'] ?? ''))[1]); break;
         case 'playlist': $r = buscarPlaylist(lerLink('spotify:playlist:' . ($p['id'] ?? ''))[1]); break;
-        case 'salvar':   salvar($p['slug'] ?? '', $p['baralho'] ?? []); $r = ['ok' => true]; break;
+        case 'salvar':   salvar($p['slug'] ?? '', $p['baralho'] ?? []); exportarPlayer(); $r = ['ok' => true]; break;
         case 'config': $r = isset($p['endereco']) ? salvarConfig((string) $p['endereco']) : config(); break;
         case 'impressoes': $r = impressoes(); break;
         case 'registrar': $r = registrarImpressao($p); break;
         case 'desfazer': desfazerImpressao((string) ($p['id'] ?? '')); $r = ['ok' => true]; break;
-        case 'excluir':  $f = arquivo($p['slug'] ?? ''); if (is_file($f)) rename($f, $f . '.excluido'); $r = ['ok' => true]; break;
+        case 'excluir':  $f = arquivo($p['slug'] ?? ''); if (is_file($f)) rename($f, $f . '.excluido'); exportarPlayer(); $r = ['ok' => true]; break;
         default: throw new Aviso('Ação desconhecida');
     }
     echo json_encode($r, JSON_UNESCAPED_UNICODE);

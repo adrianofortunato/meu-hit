@@ -22,7 +22,20 @@ button.pri{background:#c8431c;border-color:#c8431c}
 video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#000;display:block}
 .logo{width:96px;height:96px;border-radius:22px;margin-bottom:20px}
 #numero{font-size:120px;font-weight:900;line-height:1;margin:24px 0}
-#jeito{font-size:15px;font-weight:400;border:0;text-decoration:underline;padding:12px}
+#jeito,.sair{font-size:15px;font-weight:400;border:0;text-decoration:underline;padding:12px}
+fieldset{border:0;margin:0 0 6px;padding:0}
+legend{padding:0;margin:0 auto 10px;font-size:16px}
+.modos{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:#322d48}
+.modos label{position:relative;padding:12px 6px;border-radius:10px;font-weight:700;font-size:17px;line-height:1.25;cursor:pointer}
+.modos input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.modos label:has(:checked){background:#fff;color:#1d1a2b}
+.modos label:has(:focus-visible){outline:3px solid #f6c667;outline-offset:3px}
+#explica{font-size:16px;margin:12px 0 6px;min-height:2.9em}
+#play{width:180px;height:180px;margin:36px auto;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#c8431c}
+#play svg{width:80px;height:80px;fill:currentColor;display:block}
+#play:disabled{opacity:.45}
+.credito{font-size:14px;color:#c9c5d6;margin:20px 0 0}
+.credito a{color:inherit}
 #erro{color:#ffc2ad;margin:16px 0 0}
 #erro:empty{display:none}
 #instalar{font-size:16px}
@@ -35,6 +48,14 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
     <img class="logo" src="icone-192.png" alt="">
     <h1>Meu Hit</h1>
     <p>Leia a carta, ouça a música e coloque na sua linha do tempo.</p>
+    <fieldset>
+      <legend>Como tocar</legend>
+      <div class="modos">
+        <label><input type="radio" name="modo" value="trecho">30 segundos</label>
+        <label><input type="radio" name="modo" value="inteira">Música inteira</label>
+      </div>
+    </fieldset>
+    <p id="explica"></p>
     <button class="pri" id="ler">Ler carta</button>
     <button id="instalar" hidden>Instalar no celular</button>
     <p id="versao"></p>
@@ -45,7 +66,7 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
     <button id="cancelar">Cancelar</button>
   </section>
   <section id="contagem" hidden>
-    <p>Esconda a tela! O Spotify vai abrir e tocar.</p>
+    <p>Vire o celular! O Spotify vai abrir e tocar.</p>
     <p id="numero" role="timer"></p>
     <button id="parar">Cancelar</button>
   </section>
@@ -54,12 +75,22 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
     <button class="pri" id="abrir"></button>
     <button id="proxima">Próxima carta</button>
     <button id="jeito">Abriu, mas não tocou sozinho?</button>
+    <button class="sair">Trocar o modo de jogo</button>
+  </section>
+  <section id="som" hidden>
+    <p id="dicasom" role="status"></p>
+    <button id="play" aria-label="Tocar"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icone" d=""/></svg></button>
+    <button id="inteira" hidden>Tocar no Spotify</button>
+    <button class="pri" id="proximasom">Próxima carta</button>
+    <button class="sair">Trocar o modo de jogo</button>
+    <p class="credito">Trechos fornecidos pelo <a href="https://www.deezer.com" target="_blank" rel="noopener">Deezer</a></p>
   </section>
   <p id="erro" role="alert"></p>
 </main>
 <script src="jsQR.js"></script>
+<script src="deezer.js"></script>
 <script>
-const VERSAO = '2.1';                                          // mudar aqui e no versao.json a cada publicação
+const VERSAO = '3.0';                                          // mudar aqui e no versao.json a cada publicação
 const $ = id => document.getElementById(id);
 const v = $('v'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
 let fluxo = null, vez = 0, atual = null, relogio;
@@ -67,13 +98,24 @@ let fluxo = null, vez = 0, atual = null, relogio;
 const JEITOS = [id => 'spotify:track:' + id + ':play', id => 'spotify:track:' + id, id => 'https://open.spotify.com/track/' + id + '?go=1&play=true'];
 let jeito = 0; try { jeito = +localStorage.getItem('meu-hit-jeito') % JEITOS.length || 0; } catch { /* navegação privada */ }
 
-function tela(nome) { for (const s of ['inicio', 'camera', 'contagem', 'tocar']) $(s).hidden = s !== nome; }
-const voltar = () => tela(atual ? 'tocar' : 'inicio');
+// Modo de jogo: 'trecho' (30 s no app, nome escondido) ou 'inteira' (abre o Spotify, celular virado)
+let modo = 'inteira', ultima = 'tocar'; try { if (localStorage.getItem('meu-hit-modo') === 'trecho') modo = 'trecho'; } catch { /* navegação privada */ }
+const cartas = fetch('cartas.json').then(r => r.json()).catch(() => ({}));
+const EXPLICA = { trecho: 'Toca um trecho aqui no app, com o nome escondido.', inteira: 'Abre o Spotify e toca do começo. Vire o celular na contagem.' };
+function mostrarModo() { document.querySelector(`[name=modo][value=${modo}]`).checked = true; $('explica').textContent = EXPLICA[modo]; }
+document.querySelectorAll('[name=modo]').forEach(i => i.onchange = () => { modo = i.value; mostrarModo(); try { localStorage.setItem('meu-hit-modo', modo); } catch { /* segue só nesta vez */ } });
+mostrarModo();
+
+function tela(nome) {
+  for (const s of ['inicio', 'camera', 'contagem', 'tocar', 'som']) $(s).hidden = s !== nome;
+  if (nome === 'tocar' || nome === 'som') ultima = nome;
+}
+const voltar = () => tela(atual ? ultima : 'inicio');
 function parar() { vez++; clearTimeout(relogio); if (fluxo) fluxo.getTracks().forEach(t => t.stop()); fluxo = null; }
 
 async function ler() {
   parar(); const minha = vez;
-  $('erro').textContent = '';
+  $('erro').textContent = ''; if (modo === 'trecho') Trecho.liberar();
   if (!navigator.mediaDevices) { voltar(); $('erro').textContent = 'A câmera só funciona com endereço https://'; return; }
   tela('camera');
   try {
@@ -100,18 +142,48 @@ function quadro(minha) {
 }
 function abrir(id) {
   parar(); atual = id; $('erro').textContent = '';
+  if (modo === 'trecho') tocarTrecho(id); else contar();
+}
+function contar() {
   let n = 3; tela('contagem');
   const passo = () => { if (!n) return tocar(); $('numero').textContent = n--; relogio = setTimeout(passo, 1000); };
   passo();
 }
 function tocar() {
-  clearTimeout(relogio);
+  clearTimeout(relogio); Trecho.parar();
   pronto('Toque para ouvir a música.', 'Tocar no Spotify');          // fica valendo se o celular não deixar abrir sozinho
   document.addEventListener('visibilitychange', () => { if (document.hidden) pronto('Já sabe onde ela entra na sua linha do tempo?', 'Tocar de novo'); }, { once: true });
   location.href = JEITOS[jeito](atual);
 }
 function pronto(texto, botao) { $('dica').textContent = texto; $('abrir').textContent = botao; const ouviu = botao === 'Tocar de novo'; $('abrir').className = ouviu ? '' : 'pri'; $('proxima').className = ouviu ? 'pri' : ''; tela('tocar'); }
 $('abrir').onclick = tocar;
+// Modo 30 segundos
+function icone(som) { $('icone').setAttribute('d', som ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z'); $('play').setAttribute('aria-label', som ? 'Pausar' : 'Tocar'); }
+Trecho.aoMudar = icone; icone(false);
+async function tocarTrecho(id) {
+  const dica = t => $('dicasom').textContent = t;
+  dica('Carregando a música…'); $('play').disabled = true; $('inteira').hidden = true; tela('som');
+  try {
+    const c = (await cartas)[id]; if (id !== atual) return;
+    if (!c) throw new Error('Esta carta ainda não está na lista do app.');
+    const x = await Trecho.achar(c[1], c[2]); if (id !== atual) return;
+    if (!x) throw new Error('O Deezer não tem esta música.');
+    $('play').disabled = false;
+    await Trecho.tocar(x.preview).then(() => dica('Que música é essa?'), e => {
+      if (e.name === 'AbortError') return;
+      if (e.name !== 'NotAllowedError') throw new Error('O trecho não tocou.');
+      dica('Toque no play para ouvir.');                       // o navegador pediu um toque antes do som
+    });
+  } catch (e) {
+    if (id !== atual) return;
+    Trecho.parar(); $('play').disabled = true; $('inteira').hidden = false;
+    dica(e.message + ' Você pode ouvir no Spotify: vire o celular na contagem.');
+  }
+}
+$('play').onclick = () => { const p = Trecho.alternar(); if (p) p.then(() => $('dicasom').textContent = 'Que música é essa?', () => {}); };
+$('inteira').onclick = () => { parar(); contar(); };
+$('proximasom').onclick = ler;
+document.querySelectorAll('.sair').forEach(b => b.onclick = () => { parar(); Trecho.parar(); atual = null; $('erro').textContent = ''; tela('inicio'); });
 $('parar').onclick = () => { parar(); atual = null; tela('inicio'); };
 $('jeito').onclick = () => {
   jeito = (jeito + 1) % JEITOS.length; try { localStorage.setItem('meu-hit-jeito', jeito); } catch { /* segue só nesta vez */ }
@@ -143,7 +215,7 @@ $('versao').textContent = 'Versão ' + VERSAO;
 async function conferirVersao() {
   try {
     const nova = (await (await fetch('versao.json', { cache: 'no-store' })).json()).versao;
-    if (nova === VERSAO || fluxo || !$('contagem').hidden || sessionStorage.getItem('tentou') === nova) return;
+    if (nova === VERSAO || fluxo || Trecho.tocando || !$('contagem').hidden || sessionStorage.getItem('tentou') === nova) return;
     sessionStorage.setItem('tentou', nova); location.reload();
   } catch { /* sem internet, segue com a versão que tem */ }
 }

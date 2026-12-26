@@ -12,4 +12,4 @@ Jogo de cartas musical caseiro, só para uso pessoal: leia o QR Code, ouça a m�
 - `config.json`: endereço do app, usado nos QR Codes.
 - `player/`: o app do celular, publicado pelo GitHub Pages.
 
-O app toca qualquer carta pelo código que está no QR, então músicas novas funcionam sem publicar de novo.
+O app tem dois modos: 30 segundos (prévia do Deezer, com o nome escondido) e música inteira (abre no Spotify). Músicas novas funcionam direto no modo inteira; no de 30 segundos, só depois de um push, porque dependem do `player/cartas.json`.
