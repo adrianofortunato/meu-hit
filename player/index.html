@@ -88,9 +88,9 @@ legend{padding:0;margin:0 auto 10px;font-size:16px}
   <p id="erro" role="alert"></p>
 </main>
 <script src="jsQR.js"></script>
-<script src="deezer.js"></script>
+<script src="deezer.js?v=3.2"></script>
 <script>
-const VERSAO = '3.1';                                          // mudar aqui e no versao.json a cada publicação
+const VERSAO = '3.2';                                          // mudar aqui, no ?v= do deezer.js e no versao.json a cada publicação
 const $ = id => document.getElementById(id);
 const v = $('v'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
 let fluxo = null, vez = 0, atual = null, relogio;
@@ -100,7 +100,7 @@ let jeito = 0; try { jeito = +localStorage.getItem('meu-hit-jeito') % JEITOS.len
 
 // Modo de jogo: 'trecho' (30 s no app, nome escondido) ou 'inteira' (abre o Spotify, celular virado)
 let modo = 'inteira', ultima = 'tocar'; try { if (localStorage.getItem('meu-hit-modo') === 'trecho') modo = 'trecho'; } catch { /* navegação privada */ }
-const cartas = fetch('cartas.json').then(r => r.json()).catch(() => ({}));
+const cartas = fetch('cartas.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
 const EXPLICA = { trecho: 'Toca um trecho aqui no app, com o nome escondido.', inteira: 'Abre o Spotify e toca do começo. Vire o celular na contagem.' };
 function mostrarModo() { document.querySelector(`[name=modo][value=${modo}]`).checked = true; $('explica').textContent = EXPLICA[modo]; }
 document.querySelectorAll('[name=modo]').forEach(i => i.onchange = () => { modo = i.value; mostrarModo(); try { localStorage.setItem('meu-hit-modo', modo); } catch { /* segue só nesta vez */ } });
