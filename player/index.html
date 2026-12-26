@@ -29,6 +29,7 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
 #erro{color:#ffc2ad;margin:16px 0 0}
 #erro:empty{display:none}
 #instalar{font-size:16px}
+#versao{margin:28px 0 0;font-size:14px;color:#c9c5d6}
 #conta{margin:20px 0 0;font-size:16px}
 #sair{display:inline;width:auto;padding:8px;margin:0;border:0;text-decoration:underline;font-weight:400}
 #play{width:100%;height:100%;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#c8431c}
@@ -46,6 +47,7 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
     <button id="entrar" hidden>Entrar com Spotify Premium</button>
     <p id="conta" hidden>Spotify Premium conectado. <button id="sair">Sair</button></p>
     <button id="instalar" hidden>Instalar no celular</button>
+    <p id="versao"></p>
   </section>
   <section id="camera" hidden>
     <p>Aponte para o QR Code da carta.</p>
@@ -62,6 +64,7 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
 <script src="jsQR.js"></script>
 <script src="spotify.js"></script>
 <script>
+const VERSAO = '1.2';                                          // mudar aqui e no versao.json a cada publicação
 const $ = id => document.getElementById(id);
 const v = $('v'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
 let fluxo = null, vez = 0, atual = null, controle = null, fim = false;
@@ -136,8 +139,8 @@ async function previa(id) {
     c.addListener('ready', () => c.play());
     c.addListener('playback_update', e => {
       const { isPaused, position, duration } = e.data;
-      if (!isPaused) { fim = false; tocando(); }
-      else if (!fim && duration && duration - position < 700) { fim = true; c.seek(0); c.play(); }    // acabou: começa de novo
+      if (duration && position >= duration - 50) { if (!fim) { fim = true; c.restart(); } }    // acabou: começa de novo
+      else if (!isPaused) { fim = false; tocando(); }
     });
   });
 }
@@ -183,7 +186,17 @@ $('instalar').onclick = async () => {
   else $('erro').textContent = 'No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.';
 };
 if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
-Premium.iniciar().catch(e => $('erro').textContent = e.message).finally(() => { conta(); pelaUrl(); });
+// Versão: ao abrir ou voltar para o app, confere se há uma mais nova e recarrega, sem cortar música
+$('versao').textContent = 'Versão ' + VERSAO;
+async function conferirVersao() {
+  try {
+    const nova = (await (await fetch('versao.json', { cache: 'no-store' })).json()).versao;
+    if (nova === VERSAO || atual || fluxo || sessionStorage.getItem('tentou') === nova) return;
+    sessionStorage.setItem('tentou', nova); location.reload();
+  } catch { /* sem internet, segue com a versão que tem */ }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) conferirVersao(); });
+Premium.iniciar().catch(e => $('erro').textContent = e.message).finally(() => { conta(); pelaUrl(); conferirVersao(); });
 </script>
 </body>
 </html>

@@ -71,7 +71,7 @@ const Premium = (() => {
     player.activateElement(); player.connect();               // precisa acontecer dentro do toque do dedo
     await prazo(pronto, 12000, 'O Spotify não conectou.');
   }
-  // Transição: a atual some, a próxima entra subindo. No iPhone o volume é travado pelo sistema e a troca é direta.
+  // Transição rápida: a atual some e a próxima entra subindo, sem sobrepor (regra do Spotify). No iPhone o volume é travado pelo sistema e a troca é direta.
   let volume = 1, rampa = 0, soando = false;
   async function transicao(alvo, ms) {
     const minha = ++rampa, inicio = volume, t0 = performance.now();
@@ -80,16 +80,16 @@ const Premium = (() => {
       volume = inicio + (alvo - inicio) * p;
       player.setVolume(Math.max(volume, 0.0001)).catch(() => {});
       if (p === 1) return;
-      await new Promise(ok => setTimeout(ok, 60));
+      await new Promise(ok => setTimeout(ok, 40));
     }
   }
   async function tocar(id) {
     if (player) player.activateElement();
     await conectar();
-    if (soando) await transicao(0, 800);
+    if (soando) await transicao(0, 250);
     else { rampa++; volume = 0; await player.setVolume(0.0001).catch(() => {}); }
     try { await pedirMusica(id); soando = true; }
-    finally { transicao(1, 1200); }
+    finally { transicao(1, 350); }
   }
   async function pedirMusica(id) {
     const pedir = async () => fetch('https://api.spotify.com/v1/me/player/play?device_id=' + aparelho, { method: 'PUT', headers: { Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json' }, body: JSON.stringify({ uris: ['spotify:track:' + id] }) });
