@@ -1,0 +1,2162 @@
+{
+ "nome": "Summer",
+ "cor": "#0f8b8d",
+ "musicas": [
+  {
+   "id": "47dUjt8obvsZQf8QfX9NGP",
+   "musica": "Summer Love Sensation",
+   "artista": "Bay City Rollers",
+   "ano": "1974",
+   "conferir": ""
+  },
+  {
+   "id": "1uI848raFaNWwe9HjHpjQ5",
+   "musica": "Boys - Summertime Love",
+   "artista": "Sabrina",
+   "ano": "1987",
+   "conferir": ""
+  },
+  {
+   "id": "35k31HZI4z9PbBOioaI4dZ",
+   "musica": "Working for the Weekend",
+   "artista": "Loverboy",
+   "ano": "1981",
+   "conferir": ""
+  },
+  {
+   "id": "1zW2csx1vVJrKfvDrFQNVt",
+   "musica": "Jump in the Line",
+   "artista": "Harry Belafonte",
+   "ano": "1961",
+   "conferir": ""
+  },
+  {
+   "id": "1zi7xx7UVEFkmKfv06H8x0",
+   "musica": "One Dance",
+   "artista": "Drake, Wizkid, Kyla",
+   "ano": "2016",
+   "conferir": ""
+  },
+  {
+   "id": "2tznHmp70DxMyr2XhWLOW0",
+   "musica": "Cigarette Daydreams",
+   "artista": "Cage The Elephant",
+   "ano": "2013",
+   "conferir": ""
+  },
+  {
+   "id": "6ECp64rv50XVz93WvxXMGF",
+   "musica": "This Love",
+   "artista": "Maroon 5",
+   "ano": "2002",
+   "conferir": ""
+  },
+  {
+   "id": "6oNvmplQGUkmAh441Teows",
+   "musica": "I Touch Myself",
+   "artista": "Divinyls",
+   "ano": "1990",
+   "conferir": ""
+  },
+  {
+   "id": "6Vz7vzOpCwKeSQlfViibuY",
+   "musica": "Crazy",
+   "artista": "Seal",
+   "ano": "1990",
+   "conferir": ""
+  },
+  {
+   "id": "0UOxp1BpnD8uPQMKU4wKjz",
+   "musica": "I Shot The Sheriff",
+   "artista": "Eric Clapton",
+   "ano": "1974",
+   "conferir": ""
+  },
+  {
+   "id": "4Y4Gd3ty8uut6Qw43c7yJc",
+   "musica": "(Sittin' On) the Dock of the Bay",
+   "artista": "Otis Redding",
+   "ano": "1968",
+   "conferir": ""
+  },
+  {
+   "id": "5xl5582IihbEZAnfj0xyso",
+   "musica": "Straight Up",
+   "artista": "Paula Abdul",
+   "ano": "1988",
+   "conferir": ""
+  },
+  {
+   "id": "2Y90nL1ohB4sgYELDs7uNx",
+   "musica": "Glory Days",
+   "artista": "Bruce Springsteen",
+   "ano": "1984",
+   "conferir": ""
+  },
+  {
+   "id": "6QGI6v91UlqSytTDVKZIUP",
+   "musica": "Ghostbusters",
+   "artista": "Ray Parker Jr.",
+   "ano": "1984",
+   "conferir": ""
+  },
+  {
+   "id": "5VwQYHpyQPhiToPKWJaHiO",
+   "musica": "I Can't Dance",
+   "artista": "Genesis",
+   "ano": "1991",
+   "conferir": ""
+  },
+  {
+   "id": "3ZFTkvIE7kyPt6Nu3PEa7V",
+   "musica": "Hips Don't Lie",
+   "artista": "Shakira, Wyclef Jean",
+   "ano": "2006",
+   "conferir": ""
+  },
+  {
+   "id": "2VNfJpwdEQBLyXajaa6LWT",
+   "musica": "Burning Down the House",
+   "artista": "Talking Heads",
+   "ano": "1983",
+   "conferir": ""
+  },
+  {
+   "id": "4buDeg67vos7KP1yHrS9wl",
+   "musica": "You Got It (The Right Stuff)",
+   "artista": "New Kids On The Block",
+   "ano": "1988",
+   "conferir": ""
+  },
+  {
+   "id": "0F7FA14euOIX8KcbEturGH",
+   "musica": "Old Town Road",
+   "artista": "Lil Nas X",
+   "ano": "2019",
+   "conferir": ""
+  },
+  {
+   "id": "45Szkclj1lt4ubm7RFK68t",
+   "musica": "Runaway",
+   "artista": "Del Shannon",
+   "ano": "1961",
+   "conferir": ""
+  },
+  {
+   "id": "4ofwffwvvnbSkrMSCKQDaC",
+   "musica": "Shotgun",
+   "artista": "George Ezra",
+   "ano": "2018",
+   "conferir": ""
+  },
+  {
+   "id": "0puf9yIluy9W0vpMEUoAnN",
+   "musica": "Bang Bang",
+   "artista": "Jessie J, Ariana Grande, Nicki Minaj",
+   "ano": "2014",
+   "conferir": ""
+  },
+  {
+   "id": "4qGfJb2KByjvzrwo8HNibg",
+   "musica": "The Girl From Ipanema",
+   "artista": "Stan Getz, João Gilberto, Astrud Gilberto, Tom Jobim",
+   "ano": "1964",
+   "conferir": ""
+  },
+  {
+   "id": "6mH3qVIeOsnQIAho5eWwhH",
+   "musica": "Cups (Pitch Perfect’s “When I’m Gone”)",
+   "artista": "Anna Kendrick",
+   "ano": "2013",
+   "conferir": ""
+  },
+  {
+   "id": "1oTHteQbmJw15rPxPVXUTv",
+   "musica": "Insane in the Brain",
+   "artista": "Cypress Hill",
+   "ano": "1993",
+   "conferir": ""
+  },
+  {
+   "id": "2cmSBwuHbYJvVEmDtZR2X0",
+   "musica": "Stupid Girl",
+   "artista": "Garbage",
+   "ano": "1995",
+   "conferir": ""
+  },
+  {
+   "id": "1rfofaqEpACxVEHIZBJe6W",
+   "musica": "Havana",
+   "artista": "Camila Cabello, Young Thug",
+   "ano": "2017",
+   "conferir": ""
+  },
+  {
+   "id": "5rfJ2Bq2PEL8yBjZLzouEu",
+   "musica": "Who Can It Be Now?",
+   "artista": "Men At Work",
+   "ano": "1981",
+   "conferir": ""
+  },
+  {
+   "id": "0Tz7WjYy8ZBQ3nsCJVXSqf",
+   "musica": "Right Thurr",
+   "artista": "Chingy",
+   "ano": "2003",
+   "conferir": ""
+  },
+  {
+   "id": "3mWpUEBYnv9SIFWfixSJFx",
+   "musica": "Can't Get Enough Of Your Love, Babe",
+   "artista": "Barry White",
+   "ano": "1974",
+   "conferir": ""
+  },
+  {
+   "id": "1EzrEOXmMH3G43AXT1y7pA",
+   "musica": "I'm Yours",
+   "artista": "Jason Mraz",
+   "ano": "2008",
+   "conferir": ""
+  },
+  {
+   "id": "2JKRZGp4LwT9GGbcXtx2sw",
+   "musica": "Summer Wine",
+   "artista": "Nancy Sinatra, Lee Hazlewood",
+   "ano": "1967",
+   "conferir": ""
+  },
+  {
+   "id": "6ztstiyZL6FXzh4aG46ZPD",
+   "musica": "Boogie Wonderland",
+   "artista": "Earth, Wind & Fire, The Emotions",
+   "ano": "1979",
+   "conferir": ""
+  },
+  {
+   "id": "70YvYr2hGlS01bKRIho1HM",
+   "musica": "La Grange",
+   "artista": "ZZ Top",
+   "ano": "1973",
+   "conferir": ""
+  },
+  {
+   "id": "1SnR52u9ABXKFTCH7nySnq",
+   "musica": "To My Father's House",
+   "artista": "Les Humphries Singers",
+   "ano": "1970",
+   "conferir": "Não tenho certeza do ano"
+  },
+  {
+   "id": "7o7E1nrHWncYY7PY94gCiX",
+   "musica": "Video Killed The Radio Star",
+   "artista": "The Buggles",
+   "ano": "1979",
+   "conferir": ""
+  },
+  {
+   "id": "6QnFHieoch6U9J8zfv6hml",
+   "musica": "I Want Your Sex",
+   "artista": "George Michael",
+   "ano": "1987",
+   "conferir": ""
+  },
+  {
+   "id": "2BEArHIJsI5fxYEpCZv2sF",
+   "musica": "Ring My Bell",
+   "artista": "Anita Ward",
+   "ano": "1979",
+   "conferir": ""
+  },
+  {
+   "id": "1YJ4vpxPL6Wgo8gmRnvqSp",
+   "musica": "There Must Be an Angel (Playing With My Heart)",
+   "artista": "Eurythmics, Annie Lennox, Dave Stewart",
+   "ano": "1985",
+   "conferir": ""
+  },
+  {
+   "id": "6zSpb8dQRaw0M1dK8PBwQz",
+   "musica": "Cold Heart",
+   "artista": "Elton John, Dua Lipa, PNAU",
+   "ano": "2021",
+   "conferir": ""
+  },
+  {
+   "id": "1SyQ6t9RdRBK0QUCS6a797",
+   "musica": "Hip Hop Hooray",
+   "artista": "Naughty By Nature",
+   "ano": "1993",
+   "conferir": ""
+  },
+  {
+   "id": "2xcrseImDFEf8Urommws03",
+   "musica": "New Sensation",
+   "artista": "INXS",
+   "ano": "1987",
+   "conferir": ""
+  },
+  {
+   "id": "64UioB4Nmwgn2f4cbIpAkl",
+   "musica": "It's Still Rock and Roll to Me",
+   "artista": "Billy Joel",
+   "ano": "1980",
+   "conferir": ""
+  },
+  {
+   "id": "3SFXsFpeGmBTtQvKiwYMDA",
+   "musica": "Pretty Fly (For A White Guy)",
+   "artista": "The Offspring",
+   "ano": "1998",
+   "conferir": ""
+  },
+  {
+   "id": "7yso4IDOXI6yLI3n3VnQP4",
+   "musica": "Summer in the City",
+   "artista": "The Lovin' Spoonful",
+   "ano": "1966",
+   "conferir": ""
+  },
+  {
+   "id": "5s7m2xNZWgz5FqVSIvJcGA",
+   "musica": "Save a Horse (Ride a Cowboy)",
+   "artista": "Big & Rich",
+   "ano": "2004",
+   "conferir": ""
+  },
+  {
+   "id": "3BCSIFo2mLFFhSsg0QwpPw",
+   "musica": "A Horse With No Name",
+   "artista": "America",
+   "ano": "1971",
+   "conferir": ""
+  },
+  {
+   "id": "4WEaJQLlhlkOU7YJDLhn7x",
+   "musica": "Drinking in L.A.",
+   "artista": "Bran Van 3000",
+   "ano": "1997",
+   "conferir": ""
+  },
+  {
+   "id": "6nlE8Qne6X8jDnDEhmXFRx",
+   "musica": "Rhythm Is Gonna Get You",
+   "artista": "Miami Sound Machine",
+   "ano": "1987",
+   "conferir": ""
+  },
+  {
+   "id": "20I8RduZC2PWMWTDCZuuAN",
+   "musica": "Take Me Out",
+   "artista": "Franz Ferdinand",
+   "ano": "2004",
+   "conferir": ""
+  },
+  {
+   "id": "7t3qBNw37k2P2OmgK0MilM",
+   "musica": "Puttin' on the Ritz",
+   "artista": "Fred Astaire",
+   "ano": "1930",
+   "conferir": "Não tenho certeza do ano"
+  },
+  {
+   "id": "36orMWv2PgvnzXsd5CJ0yL",
+   "musica": "Post Malone",
+   "artista": "Sam Feldt, RANI",
+   "ano": "2019",
+   "conferir": ""
+  },
+  {
+   "id": "4DvhkX2ic4zWkQeWMwQ2qf",
+   "musica": "Like A G6",
+   "artista": "Far East Movement, The Cataracs, DEV",
+   "ano": "2010",
+   "conferir": ""
+  },
+  {
+   "id": "6gTrbqZnyljwXdYQTyBkSx",
+   "musica": "You Make Me Feel Like Dancing",
+   "artista": "Leo Sayer",
+   "ano": "1976",
+   "conferir": ""
+  },
+  {
+   "id": "6RUpOheT93fUdI508K5w6U",
+   "musica": "Windy",
+   "artista": "The Association",
+   "ano": "1967",
+   "conferir": ""
+  },
+  {
+   "id": "3dPQuX8Gs42Y7b454ybpMR",
+   "musica": "Seven Nation Army",
+   "artista": "The White Stripes",
+   "ano": "2003",
+   "conferir": ""
+  },
+  {
+   "id": "4WUnM4KNZ0kjp0CUeoyOnS",
+   "musica": "I Swear",
+   "artista": "All-4-One",
+   "ano": "1994",
+   "conferir": ""
+  },
+  {
+   "id": "3cOO5IQtOYs7huq4Z6lYfr",
+   "musica": "Love Runs Out",
+   "artista": "OneRepublic",
+   "ano": "2014",
+   "conferir": ""
+  },
+  {
+   "id": "42et6fnHCw1HIPSrdPprMl",
+   "musica": "Semi-Charmed Life",
+   "artista": "Third Eye Blind",
+   "ano": "1997",
+   "conferir": ""
+  },
+  {
+   "id": "5Nm9ERjJZ5oyfXZTECKmRt",
+   "musica": "Stay With Me",
+   "artista": "Sam Smith",
+   "ano": "2014",
+   "conferir": ""
+  },
+  {
+   "id": "7xphJeLAdf3LodIwGMtQAc",
+   "musica": "Goodbye Sam Hello Samantha",
+   "artista": "Cliff Richard",
+   "ano": "1970",
+   "conferir": ""
+  },
+  {
+   "id": "7JQcHofXl0h51z2z81OH4c",
+   "musica": "I Want Candy",
+   "artista": "The Strangeloves",
+   "ano": "1965",
+   "conferir": ""
+  },
+  {
+   "id": "0q3A8TufZEh6giFxSMUIsf",
+   "musica": "I Feel Love",
+   "artista": "Donna Summer",
+   "ano": "1977",
+   "conferir": ""
+  },
+  {
+   "id": "4pNiE4LCVV74vfIBaUHm1b",
+   "musica": "Sir Duke",
+   "artista": "Stevie Wonder",
+   "ano": "1976",
+   "conferir": ""
+  },
+  {
+   "id": "4kbj5MwxO1bq9wjT5g9HaA",
+   "musica": "Shut Up and Dance",
+   "artista": "WALK THE MOON",
+   "ano": "2014",
+   "conferir": ""
+  },
+  {
+   "id": "0GWGZA5mxo9nHuSyrj70uo",
+   "musica": "When Love Takes Over",
+   "artista": "David Guetta, Kelly Rowland",
+   "ano": "2009",
+   "conferir": ""
+  },
+  {
+   "id": "0rVd7bTGtrQUW34xSLzozd",
+   "musica": "Intergalactic",
+   "artista": "Beastie Boys",
+   "ano": "1998",
+   "conferir": ""
+  },
+  {
+   "id": "5Cwq2apC9VlJ5XQf3pBrNi",
+   "musica": "Let Your Backbone Slide",
+   "artista": "Maestro Fresh Wes",
+   "ano": "1989",
+   "conferir": ""
+  },
+  {
+   "id": "5qGwqO0lkbBXw4xNfzT7SF",
+   "musica": "Spice Up Your Life",
+   "artista": "Spice Girls",
+   "ano": "1997",
+   "conferir": ""
+  },
+  {
+   "id": "5FMXrphygZ4z3gVDHGWxgl",
+   "musica": "Copacabana (At the Copa)",
+   "artista": "Barry Manilow",
+   "ano": "1978",
+   "conferir": ""
+  },
+  {
+   "id": "7ueP5u2qkdZbIPN2YA6LR0",
+   "musica": "Sail",
+   "artista": "AWOLNATION",
+   "ano": "2010",
+   "conferir": ""
+  },
+  {
+   "id": "7w87IxuO7BDcJ3YUqCyMTT",
+   "musica": "Pumped Up Kicks",
+   "artista": "Foster The People",
+   "ano": "2010",
+   "conferir": ""
+  },
+  {
+   "id": "0B9x2BRHqj3Qer7biM3pU3",
+   "musica": "You're The One That I Want",
+   "artista": "John Travolta, Olivia Newton-John",
+   "ano": "1978",
+   "conferir": ""
+  },
+  {
+   "id": "4FlYcJnfkeBpowEHJ72Bmt",
+   "musica": "Rockin' Robin",
+   "artista": "Bobby Day",
+   "ano": "1958",
+   "conferir": ""
+  },
+  {
+   "id": "0z0JSkE5Nw3i3nin3BBSuG",
+   "musica": "Sunshine Reggae",
+   "artista": "Laid Back",
+   "ano": "1983",
+   "conferir": ""
+  },
+  {
+   "id": "0E9Y5Z0GuMXA231EGtHwCU",
+   "musica": "Swanee",
+   "artista": "Al Jolson",
+   "ano": "1920",
+   "conferir": "Não tenho certeza do ano"
+  },
+  {
+   "id": "7DnAm9FOTWE3cUvso43HhI",
+   "musica": "Sweet but Psycho",
+   "artista": "Ava Max",
+   "ano": "2018",
+   "conferir": ""
+  },
+  {
+   "id": "1v2zyAJrChw5JnfafSkwkJ",
+   "musica": "Shiny Happy People",
+   "artista": "R.E.M.",
+   "ano": "1991",
+   "conferir": ""
+  },
+  {
+   "id": "5VJjhHyG8NZ5xdgG6uTb3P",
+   "musica": "Brick House",
+   "artista": "Commodores",
+   "ano": "1977",
+   "conferir": ""
+  },
+  {
+   "id": "78His8pbKjbDQF7aX5asgv",
+   "musica": "Rivers of Babylon",
+   "artista": "Boney M.",
+   "ano": "1978",
+   "conferir": ""
+  },
+  {
+   "id": "1gcESexgftSuLuML57Y69q",
+   "musica": "All Right Now",
+   "artista": "Free",
+   "ano": "1970",
+   "conferir": ""
+  },
+  {
+   "id": "2D1hlMwWWXpkc3CZJ5U351",
+   "musica": "P.I.M.P.",
+   "artista": "50 Cent",
+   "ano": "2003",
+   "conferir": ""
+  },
+  {
+   "id": "5sj197xVLlMuwxgSCXYEkU",
+   "musica": "In The Mood",
+   "artista": "Glenn Miller",
+   "ano": "1939",
+   "conferir": ""
+  },
+  {
+   "id": "4qM461TqtpnP4GLRIXwEnW",
+   "musica": "Sussudio",
+   "artista": "Phil Collins",
+   "ano": "1985",
+   "conferir": ""
+  },
+  {
+   "id": "4JazDcr295JjClPNnks5WL",
+   "musica": "Truth Hurts",
+   "artista": "Lizzo",
+   "ano": "2017",
+   "conferir": ""
+  },
+  {
+   "id": "1pHP4JeQV9wDx87D6qH9hD",
+   "musica": "Here It Goes Again",
+   "artista": "OK Go",
+   "ano": "2005",
+   "conferir": ""
+  },
+  {
+   "id": "1G88BbuMts7HC0nHGoHmhv",
+   "musica": "Here Comes the Hotstepper",
+   "artista": "iNi Kamoze",
+   "ano": "1994",
+   "conferir": ""
+  },
+  {
+   "id": "1rIKgCH4H52lrvDcz50hS8",
+   "musica": "Lush Life",
+   "artista": "Zara Larsson",
+   "ano": "2015",
+   "conferir": ""
+  },
+  {
+   "id": "1XFyebjye69ZVGR2WOze2U",
+   "musica": "Would I Lie To You?",
+   "artista": "Charles & Eddie",
+   "ano": "1992",
+   "conferir": ""
+  },
+  {
+   "id": "7vBb8Ls4yNkNah0Lbo5jTY",
+   "musica": "Hymne à l'amour",
+   "artista": "Édith Piaf",
+   "ano": "1950",
+   "conferir": ""
+  },
+  {
+   "id": "1ynmMEK1fkyiZ6Z6F3ThEt",
+   "musica": "Centerfold",
+   "artista": "The J. Geils Band",
+   "ano": "1981",
+   "conferir": ""
+  },
+  {
+   "id": "5VYTKiOnHw4iTrB9pG3yum",
+   "musica": "Unbelievable",
+   "artista": "EMF",
+   "ano": "1990",
+   "conferir": ""
+  },
+  {
+   "id": "2kgqupahrJpYB4r1poTXEY",
+   "musica": "Axel F",
+   "artista": "Harold Faltermeyer",
+   "ano": "1984",
+   "conferir": ""
+  },
+  {
+   "id": "1H5IfYyIIAlgDX8zguUzns",
+   "musica": "Suspicious Minds",
+   "artista": "Elvis Presley",
+   "ano": "1969",
+   "conferir": ""
+  },
+  {
+   "id": "6xepovPqjvrkEw9Y5AMmTm",
+   "musica": "Lambada",
+   "artista": "Kaoma",
+   "ano": "1989",
+   "conferir": ""
+  },
+  {
+   "id": "7aUCLXZ4D4UD5sCgIgxqjl",
+   "musica": "The Cup of Life (La Copa de la Vida)",
+   "artista": "Ricky Martin",
+   "ano": "1998",
+   "conferir": ""
+  },
+  {
+   "id": "263aNAQCeFSWipk896byo6",
+   "musica": "Friday I'm in Love",
+   "artista": "The Cure",
+   "ano": "1992",
+   "conferir": ""
+  },
+  {
+   "id": "05zCWOpwIUf6JY06gSL6uz",
+   "musica": "Love Me Like You Do",
+   "artista": "Ellie Goulding",
+   "ano": "2015",
+   "conferir": ""
+  },
+  {
+   "id": "37tzoWY1ubBQKGXiWdO5Qv",
+   "musica": "Where Do You Go",
+   "artista": "No Mercy",
+   "ano": "1996",
+   "conferir": ""
+  },
+  {
+   "id": "3yrSvpt2l1xhsV9Em88Pul",
+   "musica": "Brown Eyed Girl",
+   "artista": "Van Morrison",
+   "ano": "1967",
+   "conferir": ""
+  },
+  {
+   "id": "45hOioMDJktr86iKDHC8gr",
+   "musica": "Girlfriend",
+   "artista": "Avril Lavigne",
+   "ano": "2007",
+   "conferir": ""
+  },
+  {
+   "id": "4y1LsJpmMti1PfRQV9AWWe",
+   "musica": "Girls Just Want to Have Fun",
+   "artista": "Cyndi Lauper",
+   "ano": "1983",
+   "conferir": ""
+  },
+  {
+   "id": "04KTF78FFg8sOHC1BADqbY",
+   "musica": "Hot In Herre",
+   "artista": "Nelly",
+   "ano": "2002",
+   "conferir": ""
+  },
+  {
+   "id": "7eheoW4hxrH51ww2QePVwF",
+   "musica": "Gonna Make You Sweat (Everybody Dance Now)",
+   "artista": "C & C Music Factory, Freedom Williams",
+   "ano": "1990",
+   "conferir": ""
+  },
+  {
+   "id": "2xar08Fq5xra2KKZs5Bw9j",
+   "musica": "I've Got a Woman",
+   "artista": "Ray Charles",
+   "ano": "1954",
+   "conferir": ""
+  },
+  {
+   "id": "5T8EDUDqKcs6OSOwEsfqG7",
+   "musica": "Don't Stop Me Now",
+   "artista": "Queen",
+   "ano": "1978",
+   "conferir": ""
+  },
+  {
+   "id": "1PEqh7awkpuepLBSq8ZwqD",
+   "musica": "I Love You Always Forever",
+   "artista": "Donna Lewis",
+   "ano": "1996",
+   "conferir": ""
+  },
+  {
+   "id": "6KTv0Z8BmVqM7DPxbGzpVC",
+   "musica": "Rock And Roll All Nite",
+   "artista": "KISS",
+   "ano": "1975",
+   "conferir": ""
+  },
+  {
+   "id": "0rmGAIH9LNJewFw7nKzZnc",
+   "musica": "You Give Love A Bad Name",
+   "artista": "Bon Jovi",
+   "ano": "1986",
+   "conferir": ""
+  },
+  {
+   "id": "0GVvRmCoiLkhxJvlZy9bLk",
+   "musica": "In The Still of the Night",
+   "artista": "The Five Satins",
+   "ano": "1956",
+   "conferir": ""
+  },
+  {
+   "id": "29SyMC0plk6qw8NMF7lfRL",
+   "musica": "You Really Got Me",
+   "artista": "The Kinks",
+   "ano": "1964",
+   "conferir": ""
+  },
+  {
+   "id": "4FwLPPSDgNfDKyVBUYF5LH",
+   "musica": "Feel Good",
+   "artista": "Charlotte Cardin",
+   "ano": "2023",
+   "conferir": ""
+  },
+  {
+   "id": "1A8j067qyiNwQnZT0bzUpZ",
+   "musica": "This Girl (Kungs Vs. Cookin' On 3 Burners)",
+   "artista": "Kungs, Cookin' On 3 Burners",
+   "ano": "2016",
+   "conferir": ""
+  },
+  {
+   "id": "7HgG6kaNPUltGHFP6aIS4L",
+   "musica": "Tu Vuo Fà L'Americano",
+   "artista": "Renato Carosone",
+   "ano": "1956",
+   "conferir": ""
+  },
+  {
+   "id": "7yBbV2k2S2uhaQc24NF2xt",
+   "musica": "Stupid Love",
+   "artista": "Lady Gaga",
+   "ano": "2020",
+   "conferir": ""
+  },
+  {
+   "id": "1MA9StLzlFftLbuqOmoWij",
+   "musica": "Cathy's Clown",
+   "artista": "The Everly Brothers",
+   "ano": "1960",
+   "conferir": ""
+  },
+  {
+   "id": "0LzrhCZFXW94Y8nwtTuRlw",
+   "musica": "Hollaback Girl",
+   "artista": "Gwen Stefani",
+   "ano": "2004",
+   "conferir": ""
+  },
+  {
+   "id": "5rX6C5QVvvZB7XckETNych",
+   "musica": "All Summer Long",
+   "artista": "Kid Rock",
+   "ano": "2007",
+   "conferir": ""
+  },
+  {
+   "id": "4yQw7FR9lcvL6RHtegbJBh",
+   "musica": "Think",
+   "artista": "Aretha Franklin",
+   "ano": "1968",
+   "conferir": ""
+  },
+  {
+   "id": "00pGV4EInVd77cnOIwPTCv",
+   "musica": "Papa's Got A Brand New Bag",
+   "artista": "James Brown",
+   "ano": "1965",
+   "conferir": ""
+  },
+  {
+   "id": "6Knv6wdA0luoMUuuoYi2i1",
+   "musica": "My House",
+   "artista": "Flo Rida",
+   "ano": "2015",
+   "conferir": ""
+  },
+  {
+   "id": "1sTsuZTdANkiFd7T34H3nb",
+   "musica": "Human",
+   "artista": "The Killers",
+   "ano": "2008",
+   "conferir": ""
+  },
+  {
+   "id": "23xk9Rf7oIHVUU1JvmXYFn",
+   "musica": "Mony Mony",
+   "artista": "Tommy James & The Shondells",
+   "ano": "1968",
+   "conferir": ""
+  },
+  {
+   "id": "6Z8R6UsFuGXGtiIxiD8ISb",
+   "musica": "Safe And Sound",
+   "artista": "Capital Cities",
+   "ano": "2011",
+   "conferir": ""
+  },
+  {
+   "id": "1INWPr855fwWdAOeecbu0W",
+   "musica": "Let's Twist Again",
+   "artista": "Chubby Checker",
+   "ano": "1961",
+   "conferir": ""
+  },
+  {
+   "id": "2HsjJJL4DhPCzMlnaGv7ap",
+   "musica": "Small Town",
+   "artista": "John Mellencamp",
+   "ano": "1985",
+   "conferir": ""
+  },
+  {
+   "id": "2pX4FpOgwItRVPPUFdRcxA",
+   "musica": "Smooth",
+   "artista": "Santana, Rob Thomas",
+   "ano": "1999",
+   "conferir": ""
+  },
+  {
+   "id": "1wXV1nHOUn6AqhVm5OWtd9",
+   "musica": "It's Summer",
+   "artista": "Gladys Knight & The Pips",
+   "ano": "1969",
+   "conferir": "Não tenho certeza do ano"
+  },
+  {
+   "id": "7GHKA8GIMcND6c5nN1sFnD",
+   "musica": "Sexbomb",
+   "artista": "Tom Jones, Mousse T.",
+   "ano": "1999",
+   "conferir": ""
+  },
+  {
+   "id": "3iB8eciGU9vZkaDYkz7Ir9",
+   "musica": "Bamboléo",
+   "artista": "Gipsy Kings",
+   "ano": "1987",
+   "conferir": ""
+  },
+  {
+   "id": "37BTh5g05cxBIRYMbw8g2T",
+   "musica": "Rosanna",
+   "artista": "TOTO",
+   "ano": "1982",
+   "conferir": ""
+  },
+  {
+   "id": "27L8sESb3KR79asDUBu8nW",
+   "musica": "Stacy's Mom",
+   "artista": "Fountains Of Wayne",
+   "ano": "2003",
+   "conferir": ""
+  },
+  {
+   "id": "2NPxL1QqPrD1a7OLHjVcAP",
+   "musica": "I Can",
+   "artista": "Nas",
+   "ano": "2002",
+   "conferir": ""
+  },
+  {
+   "id": "4d6eqRtpDX7tydHJGDZUBQ",
+   "musica": "She Drives Me Crazy",
+   "artista": "Fine Young Cannibals",
+   "ano": "1988",
+   "conferir": ""
+  },
+  {
+   "id": "1IWzfq3sLedGQ3fb2hAMBA",
+   "musica": "Rhythm Is A Dancer",
+   "artista": "SNAP!",
+   "ano": "1992",
+   "conferir": ""
+  },
+  {
+   "id": "1uzWOoJdADfstQuFtQFTUn",
+   "musica": "Breakfast At Tiffany's",
+   "artista": "Deep Blue Something",
+   "ano": "1995",
+   "conferir": ""
+  },
+  {
+   "id": "1V9C0pLA8yIVPLgjt8MFt8",
+   "musica": "The Safety Dance",
+   "artista": "Men Without Hats",
+   "ano": "1982",
+   "conferir": ""
+  },
+  {
+   "id": "5w40ZYhbBMAlHYNDaVJIUu",
+   "musica": "Chemical",
+   "artista": "Post Malone",
+   "ano": "2023",
+   "conferir": ""
+  },
+  {
+   "id": "7ELuWpsuVCRBnOR9ZAZKDp",
+   "musica": "Back To Life (However Do You Want Me)",
+   "artista": "Soul II Soul, Caron Wheeler",
+   "ano": "1989",
+   "conferir": ""
+  },
+  {
+   "id": "5Hyr47BBGpvOfcykSCcaw9",
+   "musica": "Holding Out for a Hero",
+   "artista": "Bonnie Tyler",
+   "ano": "1984",
+   "conferir": ""
+  },
+  {
+   "id": "7IsEXPk6qqt30FfQv4SZMa",
+   "musica": "The Way",
+   "artista": "Fastball",
+   "ano": "1998",
+   "conferir": ""
+  },
+  {
+   "id": "6sxptembJVty4sNtcPMAVz",
+   "musica": "Man! I Feel Like A Woman!",
+   "artista": "Shania Twain",
+   "ano": "1997",
+   "conferir": ""
+  },
+  {
+   "id": "5N6M8yDiMV32T6Rkzh8EbW",
+   "musica": "Boom, Boom, Boom, Boom!!",
+   "artista": "Vengaboys",
+   "ano": "1998",
+   "conferir": ""
+  },
+  {
+   "id": "32Mjgo3oqzlVwaTpidm000",
+   "musica": "You Are My Sunshine",
+   "artista": "Jimmie Davis",
+   "ano": "1940",
+   "conferir": ""
+  },
+  {
+   "id": "1Cwsd5xI8CajJz795oy4XF",
+   "musica": "You Get What You Give",
+   "artista": "New Radicals",
+   "ano": "1998",
+   "conferir": ""
+  },
+  {
+   "id": "2G2YzndIA6jeWFPBXhUjh5",
+   "musica": "Be My Baby",
+   "artista": "The Ronettes",
+   "ano": "1963",
+   "conferir": ""
+  },
+  {
+   "id": "7ycFNferNuk6wAjBa0vWvl",
+   "musica": "Little Darlin'",
+   "artista": "The Diamonds",
+   "ano": "1957",
+   "conferir": ""
+  },
+  {
+   "id": "07fbDnkKdZGk1gLvknxrns",
+   "musica": "RUNAWAY",
+   "artista": "OneRepublic",
+   "ano": "2023",
+   "conferir": ""
+  },
+  {
+   "id": "2oADPwknKEfMtwpMnr7xfg",
+   "musica": "Espresso",
+   "artista": "Sabrina Carpenter",
+   "ano": "2024",
+   "conferir": ""
+  },
+  {
+   "id": "0mvkwaZMP2gAy2ApQLtZRv",
+   "musica": "It's a Beautiful Day",
+   "artista": "Michael Bublé",
+   "ano": "2013",
+   "conferir": ""
+  },
+  {
+   "id": "40x5K8xyIWVmSeUrYjj0os",
+   "musica": "Lost on You",
+   "artista": "LP",
+   "ano": "2016",
+   "conferir": ""
+  },
+  {
+   "id": "4r8lRYnoOGdEi6YyI5OC1o",
+   "musica": "Bye Bye Bye",
+   "artista": "*NSYNC",
+   "ano": "2000",
+   "conferir": ""
+  },
+  {
+   "id": "77vCn7iUHH8KAOqdOe1XjY",
+   "musica": "I'm Outta Love",
+   "artista": "Anastacia",
+   "ano": "2000",
+   "conferir": ""
+  },
+  {
+   "id": "1pBAsoHy7eN9aeVCTAiKua",
+   "musica": "Afternoon Delight",
+   "artista": "Starland Vocal Band",
+   "ano": "1976",
+   "conferir": ""
+  },
+  {
+   "id": "4T5Y25pWs2pVZVcFIqFuf8",
+   "musica": "You Should Be Dancing",
+   "artista": "Bee Gees",
+   "ano": "1976",
+   "conferir": ""
+  },
+  {
+   "id": "3USxtqRwSYz57Ewm6wWRMp",
+   "musica": "Heat Waves",
+   "artista": "Glass Animals",
+   "ano": "2020",
+   "conferir": ""
+  },
+  {
+   "id": "0z1b34WikhOH9ZxU8QDWcv",
+   "musica": "One Headlight",
+   "artista": "The Wallflowers",
+   "ano": "1996",
+   "conferir": ""
+  },
+  {
+   "id": "2D4D3hiOf5U0W6SvJoCQph",
+   "musica": "Get Outta My Dreams, Get Into My Car",
+   "artista": "Billy Ocean",
+   "ano": "1988",
+   "conferir": ""
+  },
+  {
+   "id": "2uR4U3BpZRT5xhLbWTitfn",
+   "musica": "Soley Soley",
+   "artista": "Middle Of The Road",
+   "ano": "1971",
+   "conferir": ""
+  },
+  {
+   "id": "5LxvwujISqiB8vpRYv887S",
+   "musica": "I Want You Back",
+   "artista": "The Jackson 5",
+   "ano": "1969",
+   "conferir": ""
+  },
+  {
+   "id": "5p3JunprHCxClJjOmcLV8G",
+   "musica": "Walk On the Wild Side",
+   "artista": "Lou Reed",
+   "ano": "1972",
+   "conferir": ""
+  },
+  {
+   "id": "0s995gCthqnYJCWGvfKpNt",
+   "musica": "One Bourbon, One Scotch, One Beer",
+   "artista": "George Thorogood & The Destroyers",
+   "ano": "1977",
+   "conferir": ""
+  },
+  {
+   "id": "273uCXd7NPrInaiNqtkOrA",
+   "musica": "Tarzan Boy",
+   "artista": "Baltimora",
+   "ano": "1985",
+   "conferir": ""
+  },
+  {
+   "id": "7C0rG4oWO7VeZcffyW1sK9",
+   "musica": "Mr. Roboto",
+   "artista": "Styx",
+   "ano": "1983",
+   "conferir": ""
+  },
+  {
+   "id": "62LJFaYihsdVrrkgUOJC05",
+   "musica": "Kiss",
+   "artista": "Prince",
+   "ano": "1986",
+   "conferir": ""
+  },
+  {
+   "id": "3Z4ZuDrY684IFTBz2ze708",
+   "musica": "Gimme Some Lovin'",
+   "artista": "The Spencer Davis Group",
+   "ano": "1966",
+   "conferir": ""
+  },
+  {
+   "id": "5RzFJd6W40SDTyZkX6xx45",
+   "musica": "I Know You Want Me (Calle Ocho)",
+   "artista": "Pitbull",
+   "ano": "2009",
+   "conferir": ""
+  },
+  {
+   "id": "7vJz53OhSGMIxLlwhfwqzu",
+   "musica": "Leave a Light On",
+   "artista": "Belinda Carlisle",
+   "ano": "1989",
+   "conferir": ""
+  },
+  {
+   "id": "1Dr1fXbc2IxaK1Mu8P8Khz",
+   "musica": "When I Come Around",
+   "artista": "Green Day",
+   "ano": "1994",
+   "conferir": ""
+  },
+  {
+   "id": "1EAgPzRbK9YmdOESSMUm6P",
+   "musica": "Home",
+   "artista": "Phillip Phillips",
+   "ano": "2012",
+   "conferir": ""
+  },
+  {
+   "id": "7tOcPDj3vyopZ404pY6UuP",
+   "musica": "Shooting Stars",
+   "artista": "Bag Raiders",
+   "ano": "2009",
+   "conferir": ""
+  },
+  {
+   "id": "4tReFKumS5bcFahdXDiM1b",
+   "musica": "Paradise",
+   "artista": "Sade",
+   "ano": "1988",
+   "conferir": ""
+  },
+  {
+   "id": "4JfuiOWlWCkjP6OKurHjSn",
+   "musica": "Walk This Way",
+   "artista": "Aerosmith",
+   "ano": "1975",
+   "conferir": ""
+  },
+  {
+   "id": "5fnA9mkIfScSqHIpeDyvck",
+   "musica": "Prayer in C",
+   "artista": "Lilly Wood and The Prick, Robin Schulz",
+   "ano": "2014",
+   "conferir": ""
+  },
+  {
+   "id": "7fu3Tv5rcoGD1PZV7s57WW",
+   "musica": "Rock the Boat",
+   "artista": "Hues Corporation",
+   "ano": "1973",
+   "conferir": ""
+  },
+  {
+   "id": "3gdewACMIVMEWVbyb8O9sY",
+   "musica": "Rocket Man (I Think It's Going To Be A Long, Long Time)",
+   "artista": "Elton John",
+   "ano": "1972",
+   "conferir": ""
+  },
+  {
+   "id": "5fwSHlTEWpluwOM0Sxnh5k",
+   "musica": "Pepas",
+   "artista": "Farruko",
+   "ano": "2021",
+   "conferir": ""
+  },
+  {
+   "id": "4TQeNHx85xcP9YRkvJC6K1",
+   "musica": "Walkin' On The Sun",
+   "artista": "Smash Mouth",
+   "ano": "1997",
+   "conferir": ""
+  },
+  {
+   "id": "0BRHnOFm6sjxN1i9LJrUDu",
+   "musica": "The Anthem",
+   "artista": "Good Charlotte",
+   "ano": "2002",
+   "conferir": ""
+  },
+  {
+   "id": "5HOpkTTVcmZHnthgyxrIL8",
+   "musica": "The Fox (What Does the Fox Say?)",
+   "artista": "Ylvis",
+   "ano": "2013",
+   "conferir": ""
+  },
+  {
+   "id": "4cluDES4hQEUhmXj6TXkSo",
+   "musica": "What Makes You Beautiful",
+   "artista": "One Direction",
+   "ano": "2011",
+   "conferir": ""
+  },
+  {
+   "id": "2QLEN3RVunMas7j0PHjeAT",
+   "musica": "C'mon N' Ride It (The Train)",
+   "artista": "Quad City DJ's",
+   "ano": "1996",
+   "conferir": ""
+  },
+  {
+   "id": "1hGy2eLcmC8eKx7qr1tOqx",
+   "musica": "Beautiful Girls",
+   "artista": "Sean Kingston",
+   "ano": "2007",
+   "conferir": ""
+  },
+  {
+   "id": "50nzorQ9gi2md8UpFi8aJT",
+   "musica": "Somewhere In My Car",
+   "artista": "Keith Urban",
+   "ano": "2013",
+   "conferir": ""
+  },
+  {
+   "id": "6hTBP6QLwJdxbKyLlLXrGo",
+   "musica": "Let's Talk About Sex",
+   "artista": "Salt-N-Pepa",
+   "ano": "1990",
+   "conferir": ""
+  },
+  {
+   "id": "5YIF6HSOtHN9HdcE5IPzMe",
+   "musica": "Funky Cold Medina",
+   "artista": "Tone-Loc",
+   "ano": "1989",
+   "conferir": ""
+  },
+  {
+   "id": "2ndnVdR8si7CW9T8vJRHyW",
+   "musica": "Move Ya Body",
+   "artista": "Nina Sky, Jabba",
+   "ano": "2004",
+   "conferir": ""
+  },
+  {
+   "id": "4BggEwLhGfrbrl7JBhC8EC",
+   "musica": "Butterfly",
+   "artista": "Crazy Town",
+   "ano": "1999",
+   "conferir": ""
+  },
+  {
+   "id": "2HVE1zWqkWiES5XZs1uuOq",
+   "musica": "Lazy Sunday",
+   "artista": "Small Faces",
+   "ano": "1968",
+   "conferir": ""
+  },
+  {
+   "id": "3v9xlH6BpmRbqL7hgNJhfT",
+   "musica": "I Get Around",
+   "artista": "The Beach Boys",
+   "ano": "1964",
+   "conferir": ""
+  },
+  {
+   "id": "6qspW4YKycviDFjHBOaqUY",
+   "musica": "Waterfalls",
+   "artista": "TLC",
+   "ano": "1994",
+   "conferir": ""
+  },
+  {
+   "id": "0hKF8N8aflF1uDzEEnPr2j",
+   "musica": "Life Is A Highway",
+   "artista": "Tom Cochrane",
+   "ano": "1991",
+   "conferir": ""
+  },
+  {
+   "id": "2V65y3PX4DkRhy1djlxd9p",
+   "musica": "Don't You Worry Child",
+   "artista": "Swedish House Mafia, John Martin",
+   "ano": "2012",
+   "conferir": ""
+  },
+  {
+   "id": "2Z8WuEywRWYTKe1NybPQEW",
+   "musica": "Ride",
+   "artista": "Twenty One Pilots",
+   "ano": "2015",
+   "conferir": ""
+  },
+  {
+   "id": "23oxJmDc1V9uLUSmN2LIvx",
+   "musica": "Ocean Avenue",
+   "artista": "Yellowcard",
+   "ano": "2003",
+   "conferir": ""
+  },
+  {
+   "id": "1zv3WFUbZ5vPxFq9I2jAU1",
+   "musica": "We Found Love",
+   "artista": "Rihanna, Calvin Harris",
+   "ano": "2011",
+   "conferir": ""
+  },
+  {
+   "id": "41nT1Sp6ChR65FbsdLlFHW",
+   "musica": "Bootylicious",
+   "artista": "Destiny's Child",
+   "ano": "2001",
+   "conferir": ""
+  },
+  {
+   "id": "22VdIZQfgXJea34mQxlt81",
+   "musica": "Can't Feel My Face",
+   "artista": "The Weeknd",
+   "ano": "2015",
+   "conferir": ""
+  },
+  {
+   "id": "4QT3YKobBj4BI7xCYRLr9u",
+   "musica": "Just an Illusion",
+   "artista": "Imagination",
+   "ano": "1982",
+   "conferir": ""
+  },
+  {
+   "id": "3otRbR9blMGHjTSxCTIabQ",
+   "musica": "Good Golly, Miss Molly",
+   "artista": "Little Richard",
+   "ano": "1958",
+   "conferir": ""
+  },
+  {
+   "id": "5y9ivD2g37FSCEJpfhG7d5",
+   "musica": "Selling The Drama",
+   "artista": "Live",
+   "ano": "1994",
+   "conferir": ""
+  },
+  {
+   "id": "0GONea6G2XdnHWjNZd6zt3",
+   "musica": "Summer Of '69",
+   "artista": "Bryan Adams",
+   "ano": "1984",
+   "conferir": ""
+  },
+  {
+   "id": "5bcTCxgc7xVfSaMV3RuVke",
+   "musica": "Feels",
+   "artista": "Calvin Harris, Pharrell Williams, Katy Perry, Big Sean, Funk Wav",
+   "ano": "2017",
+   "conferir": ""
+  },
+  {
+   "id": "08QP0rwnQSbbpGRIuXfrAY",
+   "musica": "Talk Dirty To Me",
+   "artista": "Poison",
+   "ano": "1986",
+   "conferir": ""
+  },
+  {
+   "id": "2u96akbqgCRtkjfLMYrgZo",
+   "musica": "Don't You (Forget About Me)",
+   "artista": "Simple Minds",
+   "ano": "1985",
+   "conferir": ""
+  },
+  {
+   "id": "6w8pFOKn42O418qwcQElZ3",
+   "musica": "Waves",
+   "artista": "Dean Lewis",
+   "ano": "2016",
+   "conferir": ""
+  },
+  {
+   "id": "5xzdDMhFYiuUONB0Mha9VS",
+   "musica": "The Locomotion",
+   "artista": "Little Eva",
+   "ano": "1962",
+   "conferir": ""
+  },
+  {
+   "id": "37EJtTS7jT5WUyXGZzrwnI",
+   "musica": "Santa Monica",
+   "artista": "Everclear",
+   "ano": "1995",
+   "conferir": ""
+  },
+  {
+   "id": "24SUWisv2lYQiB3bVpE1sn",
+   "musica": "Virtual Insanity",
+   "artista": "Jamiroquai",
+   "ano": "1996",
+   "conferir": ""
+  },
+  {
+   "id": "2drXvACELcvwryaFRiRPdA",
+   "musica": "Sh-Boom",
+   "artista": "The Chords",
+   "ano": "1954",
+   "conferir": ""
+  },
+  {
+   "id": "3oWXoSkjdbTlQlteizN7Hb",
+   "musica": "Whoomp! There It Is",
+   "artista": "Tag Team",
+   "ano": "1993",
+   "conferir": ""
+  },
+  {
+   "id": "2cRU3DQsKVHY8QCJcc6V4h",
+   "musica": "Finally",
+   "artista": "CeCe Peniston",
+   "ano": "1991",
+   "conferir": ""
+  },
+  {
+   "id": "6e8Ou0wiqAzIpWb2eSxll8",
+   "musica": "Miami",
+   "artista": "Will Smith",
+   "ano": "1997",
+   "conferir": ""
+  },
+  {
+   "id": "13pyGLYmBjYgvOMIEivX2K",
+   "musica": "I Don't Feel Like Dancin'",
+   "artista": "Scissor Sisters",
+   "ano": "2006",
+   "conferir": ""
+  },
+  {
+   "id": "3tWudnj1NK7YUfnR91nezW",
+   "musica": "Fat Lip",
+   "artista": "Sum 41",
+   "ano": "2001",
+   "conferir": ""
+  },
+  {
+   "id": "4kVGbzriXY198lnNeh3nAv",
+   "musica": "Patio Lanterns",
+   "artista": "Kim Mitchell",
+   "ano": "1986",
+   "conferir": ""
+  },
+  {
+   "id": "6jBCehpNMkwFVF3dz4nLIW",
+   "musica": "It's Tricky",
+   "artista": "Run–D.M.C.",
+   "ano": "1986",
+   "conferir": ""
+  },
+  {
+   "id": "5fxfwjQ1OmbnkOlg39HsSO",
+   "musica": "I Got A Girl",
+   "artista": "Tripping Daisy",
+   "ano": "1995",
+   "conferir": ""
+  },
+  {
+   "id": "4fxF8ljwryMZX5c9EKrLFE",
+   "musica": "Boombastic",
+   "artista": "Shaggy",
+   "ano": "1995",
+   "conferir": ""
+  },
+  {
+   "id": "6Ac4NVYYl2U73QiTt11ZKd",
+   "musica": "Hooked On A Feeling",
+   "artista": "Blue Swede, Björn Skifs",
+   "ano": "1974",
+   "conferir": ""
+  },
+  {
+   "id": "0ikz6tENMONtK6qGkOrU3c",
+   "musica": "Wake Me Up Before You Go-Go",
+   "artista": "Wham!",
+   "ano": "1984",
+   "conferir": ""
+  },
+  {
+   "id": "5619Ojc6t9evEEs3B7Drhe",
+   "musica": "Shake It",
+   "artista": "Metro Station",
+   "ano": "2007",
+   "conferir": ""
+  },
+  {
+   "id": "6FT83pFXKhDlXDsNJFAHWz",
+   "musica": "You Never Can Tell",
+   "artista": "Chuck Berry",
+   "ano": "1964",
+   "conferir": ""
+  },
+  {
+   "id": "2vG1yrWSMiL6egg6w4e9ma",
+   "musica": "Free Your Mind",
+   "artista": "En Vogue",
+   "ano": "1992",
+   "conferir": ""
+  },
+  {
+   "id": "1H5tvpoApNDxvxDexoaAUo",
+   "musica": "Who Let The Dogs Out",
+   "artista": "Baha Men",
+   "ano": "2000",
+   "conferir": ""
+  },
+  {
+   "id": "0qxYx4F3vm1AOnfux6dDxP",
+   "musica": "You Can Call Me Al",
+   "artista": "Paul Simon",
+   "ano": "1986",
+   "conferir": ""
+  },
+  {
+   "id": "5hhF25sWnZvXhimOHLjTRE",
+   "musica": "I Feel Fine",
+   "artista": "The Beatles",
+   "ano": "1964",
+   "conferir": ""
+  },
+  {
+   "id": "6vcNJUWtUPB0hKC6VbZriY",
+   "musica": "San Francisco (Be Sure to Wear Flowers in Your Hair)",
+   "artista": "Scott McKenzie",
+   "ano": "1967",
+   "conferir": ""
+  },
+  {
+   "id": "4lhqb6JvbHId48OUJGwymk",
+   "musica": "Hey Brother",
+   "artista": "Avicii",
+   "ano": "2013",
+   "conferir": ""
+  },
+  {
+   "id": "6EAlFsajDK1PVgfhdJbS5Y",
+   "musica": "Something's Got A Hold On Me",
+   "artista": "Etta James",
+   "ano": "1962",
+   "conferir": ""
+  },
+  {
+   "id": "45Ia1U4KtIjAPPU7Wv1Sea",
+   "musica": "Are You Gonna Go My Way",
+   "artista": "Lenny Kravitz",
+   "ano": "1993",
+   "conferir": ""
+  },
+  {
+   "id": "66TRwr5uJwPt15mfFkzhbi",
+   "musica": "Crank That (Soulja Boy)",
+   "artista": "Soulja Boy",
+   "ano": "2007",
+   "conferir": ""
+  },
+  {
+   "id": "0vOkmmJEtjuFZDzrQSFzEE",
+   "musica": "Hit Me With Your Best Shot",
+   "artista": "Pat Benatar",
+   "ano": "1980",
+   "conferir": ""
+  },
+  {
+   "id": "25FTMokYEbEWHEdss5JLZS",
+   "musica": "Teenage Dirtbag",
+   "artista": "Wheatus",
+   "ano": "1999",
+   "conferir": ""
+  },
+  {
+   "id": "6tdD6QVskcgbC6KaB5PASc",
+   "musica": "In The Navy",
+   "artista": "Village People",
+   "ano": "1979",
+   "conferir": ""
+  },
+  {
+   "id": "70Vdd1gx5tn84jkAU31ASv",
+   "musica": "Sexy And I Know It",
+   "artista": "LMFAO",
+   "ano": "2011",
+   "conferir": ""
+  },
+  {
+   "id": "4qO03RMQm88DdpTJcxlglY",
+   "musica": "Call Me",
+   "artista": "Blondie",
+   "ano": "1980",
+   "conferir": ""
+  },
+  {
+   "id": "65eRcjlStTnk8opG5eIQ8Z",
+   "musica": "25 or 6 to 4",
+   "artista": "Chicago",
+   "ano": "1970",
+   "conferir": ""
+  },
+  {
+   "id": "2hnMS47jN0etwvFPzYk11f",
+   "musica": "Santeria",
+   "artista": "Sublime",
+   "ano": "1996",
+   "conferir": ""
+  },
+  {
+   "id": "6rLqjzGV5VMLDWEnuUqi8q",
+   "musica": "Dancing In The Street",
+   "artista": "Martha Reeves & The Vandellas",
+   "ano": "1964",
+   "conferir": ""
+  },
+  {
+   "id": "3px156RqKPoqmxq44b3pSD",
+   "musica": "I Wanna Sex You Up",
+   "artista": "Color Me Badd",
+   "ano": "1991",
+   "conferir": ""
+  },
+  {
+   "id": "3skn2lauGk7Dx6bVIt5DVj",
+   "musica": "Starlight",
+   "artista": "Muse",
+   "ano": "2006",
+   "conferir": ""
+  },
+  {
+   "id": "39shmbIHICJ2Wxnk1fPSdz",
+   "musica": "Should I Stay or Should I Go",
+   "artista": "The Clash",
+   "ano": "1982",
+   "conferir": ""
+  },
+  {
+   "id": "02jcEwywffn3Tsb48fXmlW",
+   "musica": "Get the Party Started",
+   "artista": "P!nk",
+   "ano": "2001",
+   "conferir": ""
+  },
+  {
+   "id": "2cwTVrrgHxl4gcHY4IHr18",
+   "musica": "Don't Let The Stars Get In Your Eyes",
+   "artista": "Perry Como",
+   "ano": "1952",
+   "conferir": ""
+  },
+  {
+   "id": "3BxWKCI06eQ5Od8TY2JBeA",
+   "musica": "Buttons",
+   "artista": "The Pussycat Dolls",
+   "ano": "2005",
+   "conferir": ""
+  },
+  {
+   "id": "63WuQOXohQIxOxIFA2K7bR",
+   "musica": "SUPERMODEL",
+   "artista": "Måneskin",
+   "ano": "2022",
+   "conferir": ""
+  },
+  {
+   "id": "0IMS1Za69G3KHMX4liB2Nr",
+   "musica": "Hello Mary Lou (Goodbye Heart)",
+   "artista": "Ricky Nelson",
+   "ano": "1961",
+   "conferir": ""
+  },
+  {
+   "id": "6kQz6t5z1FK4uohPh8Kd73",
+   "musica": "Let's Get Loud",
+   "artista": "Jennifer Lopez",
+   "ano": "1999",
+   "conferir": ""
+  },
+  {
+   "id": "6eN1f9KNmiWEhpE2RhQqB5",
+   "musica": "Paradise City",
+   "artista": "Guns N' Roses",
+   "ano": "1987",
+   "conferir": ""
+  },
+  {
+   "id": "5wjQihzWIKgBc1hzf5work",
+   "musica": "Flavor Of The Weak",
+   "artista": "American Hi-Fi",
+   "ano": "2001",
+   "conferir": ""
+  },
+  {
+   "id": "2m0M7YqCy4lXfedh18qd8N",
+   "musica": "Into the Groove",
+   "artista": "Madonna",
+   "ano": "1985",
+   "conferir": ""
+  },
+  {
+   "id": "7wd9kz7UXhJr8pgdqpzKu5",
+   "musica": "A Bar Song (Tipsy)",
+   "artista": "Shaboozey",
+   "ano": "2024",
+   "conferir": ""
+  },
+  {
+   "id": "6Tio0ZoDeSQnI7EBAqWer2",
+   "musica": "Cover Me In Sunshine",
+   "artista": "P!nk, Willow Sage Hart",
+   "ano": "2021",
+   "conferir": ""
+  },
+  {
+   "id": "6Pkj4nv5K53i64cLVgkVyY",
+   "musica": "Reach Out I'll Be There",
+   "artista": "Four Tops",
+   "ano": "1966",
+   "conferir": ""
+  },
+  {
+   "id": "3ZpQiJ78LKINrW9SQTgbXd",
+   "musica": "All I Wanna Do",
+   "artista": "Sheryl Crow",
+   "ano": "1993",
+   "conferir": ""
+  },
+  {
+   "id": "09IStsImFySgyp0pIQdqAc",
+   "musica": "The Middle",
+   "artista": "Zedd, Maren Morris, Grey",
+   "ano": "2018",
+   "conferir": ""
+  },
+  {
+   "id": "3L7RtEcu1Hw3OXrpnthngx",
+   "musica": "Don't You Want Me",
+   "artista": "The Human League",
+   "ano": "1981",
+   "conferir": ""
+  },
+  {
+   "id": "3850dYVgOFIXJh5U4BFEWH",
+   "musica": "Hung Up",
+   "artista": "Madonna",
+   "ano": "2005",
+   "conferir": ""
+  },
+  {
+   "id": "1tfZtA15BfJHQTUy3dqTKC",
+   "musica": "Build Me Up Buttercup",
+   "artista": "The Foundations",
+   "ano": "1968",
+   "conferir": ""
+  },
+  {
+   "id": "1uRKT2LRANv4baowBWHfDS",
+   "musica": "(We're Gonna) Rock Around The Clock",
+   "artista": "Bill Haley & His Comets",
+   "ano": "1954",
+   "conferir": ""
+  },
+  {
+   "id": "0hrBpAOgrt8RXigk83LLNE",
+   "musica": "The Sign",
+   "artista": "Ace of Base",
+   "ano": "1993",
+   "conferir": ""
+  },
+  {
+   "id": "4agp6oHofabdUedr0B1krj",
+   "musica": "Steal My Sunshine",
+   "artista": "LEN",
+   "ano": "1999",
+   "conferir": ""
+  },
+  {
+   "id": "3E7ZwUMJFqpsDOJzEkBrQ7",
+   "musica": "Can't Get You out of My Head",
+   "artista": "Kylie Minogue",
+   "ano": "2001",
+   "conferir": ""
+  },
+  {
+   "id": "2K22nUTdyr48JDwI5t906t",
+   "musica": "Relax (Come Fighting)",
+   "artista": "Frankie Goes To Hollywood",
+   "ano": "1983",
+   "conferir": ""
+  },
+  {
+   "id": "0d28khcov6AiegSCpG5TuT",
+   "musica": "Feel Good Inc.",
+   "artista": "Gorillaz, De La Soul",
+   "ano": "2005",
+   "conferir": ""
+  },
+  {
+   "id": "003FTlCpBTM4eSqYSWPv4H",
+   "musica": "Swing, Swing",
+   "artista": "The All-American Rejects",
+   "ano": "2002",
+   "conferir": ""
+  },
+  {
+   "id": "567e29TDzLwZwfDuEpGTwo",
+   "musica": "STAY",
+   "artista": "The Kid LAROI, Justin Bieber",
+   "ano": "2021",
+   "conferir": ""
+  },
+  {
+   "id": "2PzU4IB8Dr6mxV3lHuaG34",
+   "musica": "(I Can't Get No) Satisfaction",
+   "artista": "The Rolling Stones",
+   "ano": "1965",
+   "conferir": ""
+  },
+  {
+   "id": "3G7tRC24Uh09Hmp1KZ7LQ2",
+   "musica": "I'm a Believer",
+   "artista": "The Monkees",
+   "ano": "1966",
+   "conferir": ""
+  },
+  {
+   "id": "0KlahhzNb98zyN83Vwae0l",
+   "musica": "Untouched",
+   "artista": "The Veronicas",
+   "ano": "2007",
+   "conferir": ""
+  },
+  {
+   "id": "0cGG2EouYCEEC3xfa0tDFV",
+   "musica": "Tainted Love",
+   "artista": "Soft Cell",
+   "ano": "1981",
+   "conferir": ""
+  },
+  {
+   "id": "6QhXQOpyYvbpdbyjgAqKdY",
+   "musica": "Cecilia",
+   "artista": "Simon & Garfunkel",
+   "ano": "1970",
+   "conferir": ""
+  },
+  {
+   "id": "4Cl6BCh0RGp9puOTMkZlMM",
+   "musica": "Little Bit O' Soul",
+   "artista": "Music Explosion",
+   "ano": "1967",
+   "conferir": ""
+  },
+  {
+   "id": "0bRXwKfigvpKZUurwqAlEh",
+   "musica": "Lovely Day",
+   "artista": "Bill Withers",
+   "ano": "1977",
+   "conferir": ""
+  },
+  {
+   "id": "5MMnwYs0hIxkENRsbkWJ2G",
+   "musica": "Smoke On The Water",
+   "artista": "Deep Purple",
+   "ano": "1972",
+   "conferir": ""
+  },
+  {
+   "id": "2NBQmPrOEEjA8VbeWOQGxO",
+   "musica": "Drop It Like It's Hot",
+   "artista": "Snoop Dogg, Pharrell Williams",
+   "ano": "2004",
+   "conferir": ""
+  },
+  {
+   "id": "3fQLXoRwKQTnThncdMCqwG",
+   "musica": "Mambo No 5",
+   "artista": "Pérez Prado",
+   "ano": "1950",
+   "conferir": ""
+  },
+  {
+   "id": "0DcrhZ12WcCqruCs8ibXSf",
+   "musica": "I Can See Clearly Now",
+   "artista": "Johnny Nash",
+   "ano": "1972",
+   "conferir": ""
+  },
+  {
+   "id": "4nXkbcTj3nyww1cHkw5RAP",
+   "musica": "Long Train Runnin'",
+   "artista": "The Doobie Brothers",
+   "ano": "1973",
+   "conferir": ""
+  },
+  {
+   "id": "1Y373MqadDRtclJNdnUXVc",
+   "musica": "Paranoid",
+   "artista": "Black Sabbath",
+   "ano": "1970",
+   "conferir": ""
+  },
+  {
+   "id": "7xDd7gl6AGgpiOz5trz4dM",
+   "musica": "Eyes Closed",
+   "artista": "Imagine Dragons",
+   "ano": "2024",
+   "conferir": ""
+  },
+  {
+   "id": "1UZOjK1BwmwWU14Erba9CZ",
+   "musica": "Malibu",
+   "artista": "Miley Cyrus",
+   "ano": "2017",
+   "conferir": ""
+  },
+  {
+   "id": "2LawezPeJhN4AWuSB0GtAU",
+   "musica": "Have You Ever Seen The Rain",
+   "artista": "Creedence Clearwater Revival",
+   "ano": "1970",
+   "conferir": ""
+  },
+  {
+   "id": "3bidbhpOYeV4knp8AIu8Xn",
+   "musica": "Can't Hold Us",
+   "artista": "Macklemore, Ryan Lewis, Macklemore & Ryan Lewis, Ray Dalton",
+   "ano": "2011",
+   "conferir": ""
+  },
+  {
+   "id": "07GvNcU1WdyZJq3XxP0kZa",
+   "musica": "Go Your Own Way",
+   "artista": "Fleetwood Mac",
+   "ano": "1976",
+   "conferir": ""
+  },
+  {
+   "id": "4E6cwWJWZw2zWf7VFbH7wf",
+   "musica": "Love Song",
+   "artista": "Sara Bareilles",
+   "ano": "2007",
+   "conferir": ""
+  },
+  {
+   "id": "5hWdgGVcfTeLPAiHM6EZG9",
+   "musica": "Good Vibrations",
+   "artista": "Marky Mark And The Funky Bunch, Loleatta Holloway",
+   "ano": "1991",
+   "conferir": ""
+  },
+  {
+   "id": "1D4seOF29tvkqMDwn9oXrH",
+   "musica": "Car Wash",
+   "artista": "Rose Royce",
+   "ano": "1976",
+   "conferir": ""
+  },
+  {
+   "id": "5ekA7j4MPQa3NZbZQSpRfF",
+   "musica": "One Mississippi",
+   "artista": "Kane Brown",
+   "ano": "2021",
+   "conferir": ""
+  },
+  {
+   "id": "3URTzK0Qv13ppTwsQNtDtk",
+   "musica": "Go Crazy",
+   "artista": "Leslie Odom Jr.",
+   "ano": "2019",
+   "conferir": ""
+  },
+  {
+   "id": "3HVWdVOQ0ZA45FuZGSfvns",
+   "musica": "I Don't Care",
+   "artista": "Ed Sheeran & Justin Bieber, Justin Bieber",
+   "ano": "2019",
+   "conferir": ""
+  },
+  {
+   "id": "6KOEK6SeCEZOQkLj5M1PxH",
+   "musica": "California Gurls",
+   "artista": "Katy Perry, Snoop Dogg",
+   "ano": "2010",
+   "conferir": ""
+  },
+  {
+   "id": "0qTSx27PYDQ2fmrSRZ5w1D",
+   "musica": "Summer Paradise",
+   "artista": "Simple Plan",
+   "ano": "2012",
+   "conferir": "Não tenho certeza do ano"
+  },
+  {
+   "id": "7te1MPtFmQ8iq6ErbTx8Na",
+   "musica": "He's So Fine",
+   "artista": "The Chiffons",
+   "ano": "1963",
+   "conferir": ""
+  },
+  {
+   "id": "0aJrYfARfCKzv6gXjhs4SZ",
+   "musica": "Upside Down",
+   "artista": "Jack Johnson",
+   "ano": "2006",
+   "conferir": ""
+  },
+  {
+   "id": "0jvN7eQJJt4nxQzgQfZ1SP",
+   "musica": "Spirit In The Sky",
+   "artista": "Norman Greenbaum",
+   "ano": "1969",
+   "conferir": ""
+  },
+  {
+   "id": "3zLytCqOtKAvgZ8bMlsZGC",
+   "musica": "Show Me The Way",
+   "artista": "Peter Frampton",
+   "ano": "1975",
+   "conferir": ""
+  },
+  {
+   "id": "2MLHyLy5z5l5YRp7momlgw",
+   "musica": "Island In The Sun",
+   "artista": "Weezer",
+   "ano": "2001",
+   "conferir": ""
+  },
+  {
+   "id": "5O4erNlJ74PIF6kGol1ZrC",
+   "musica": "Could You Be Loved",
+   "artista": "Bob Marley & The Wailers",
+   "ano": "1980",
+   "conferir": ""
+  },
+  {
+   "id": "2Rk4JlNc2TPmZe2af99d45",
+   "musica": "ME!",
+   "artista": "Taylor Swift, Brendon Urie, Panic! At The Disco",
+   "ano": "2019",
+   "conferir": ""
+  },
+  {
+   "id": "3TlIt0ReIxPsVZcOEivT5U",
+   "musica": "It's Not Unusual",
+   "artista": "Tom Jones",
+   "ano": "1965",
+   "conferir": ""
+  },
+  {
+   "id": "40fD7ct05FvQHLdQTgJelG",
+   "musica": "Splish Splash",
+   "artista": "Bobby Darin",
+   "ano": "1958",
+   "conferir": ""
+  },
+  {
+   "id": "1b7LMtXCXGc2EwOIplI35z",
+   "musica": "Stuck In The Middle With You",
+   "artista": "Stealers Wheel",
+   "ano": "1972",
+   "conferir": ""
+  },
+  {
+   "id": "1uBsu3PbD2909UBIfEMLvK",
+   "musica": "Jumpin' Jack Flash",
+   "artista": "The Rolling Stones",
+   "ano": "1968",
+   "conferir": ""
+  },
+  {
+   "id": "5vd1QZ0tdXOExiegC55IAS",
+   "musica": "Heart Of Gold",
+   "artista": "Neil Young",
+   "ano": "1972",
+   "conferir": ""
+  },
+  {
+   "id": "7tqhbajSfrz2F7E1Z75ASX",
+   "musica": "Ain't No Mountain High Enough",
+   "artista": "Marvin Gaye, Tammi Terrell",
+   "ano": "1967",
+   "conferir": ""
+  },
+  {
+   "id": "5yDL13y5giogKs2fSNf7sj",
+   "musica": "Glad You Came",
+   "artista": "The Wanted",
+   "ano": "2011",
+   "conferir": ""
+  }
+ ]
+}

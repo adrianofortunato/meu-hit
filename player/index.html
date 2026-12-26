@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d1a2b">
+<title>Meu Hit</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:#1d1a2b;color:#fff;font:18px/1.45 system-ui,"Segoe UI",sans-serif;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:400px;text-align:center}
+h1{font-size:40px;line-height:1.1;margin:0 0 12px}
+p{margin:0 0 20px}
+button{display:block;width:100%;font:inherit;font-weight:700;padding:16px;border-radius:12px;border:2px solid #fff;background:none;color:#fff;margin-top:14px;cursor:pointer;touch-action:manipulation}
+button.pri{background:#c8431c;border-color:#c8431c}
+:focus-visible{outline:3px solid #f6c667;outline-offset:3px}
+video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#000;display:block}
+.logo{width:96px;height:96px;border-radius:22px;margin-bottom:20px}
+/* Mostra só o botão de play do player do Spotify (320x80, botão em 293x56), ampliado 6x */
+#janela{position:relative;width:180px;height:180px;border-radius:50%;overflow:hidden;margin:36px auto;background:#fff}
+#janela iframe{position:absolute;border:0;width:320px;height:80px;transform-origin:0 0;transform:scale(6);left:-1670px;top:-248px}
+.revelada #janela{width:320px;height:80px;max-width:100%;border-radius:12px;background:none;margin:20px auto}
+.revelada #janela iframe{transform:none;left:0;top:0}
+#carta{color:#1d1a2b;border-radius:20px;padding:26px 20px;overflow-wrap:anywhere}
+#carta strong,#carta span{display:block;font-size:21px;line-height:1.3}
+#carta b{display:block;font-size:84px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
+#erro{color:#ffc2ad;margin:16px 0 0}
+#erro:empty{display:none}
+#instalar{font-size:16px}
+#conta{margin:20px 0 0;font-size:16px}
+#sair{display:inline;width:auto;padding:8px;margin:0;border:0;text-decoration:underline;font-weight:400}
+#play{width:100%;height:100%;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#c8431c}
+#play svg{width:76px;height:76px;fill:currentColor}
+#play[aria-busy=true]{opacity:.5}
+.revelada #janela.premium{width:80px;height:80px;border-radius:50%}
+.revelada #play svg{width:36px;height:36px}
+</style>
+</head>
+<body>
+<main>
+  <section id="inicio">
+    <img class="logo" src="icone-192.png" alt="">
+    <h1>Meu Hit</h1>
+    <p>Leia a carta, ouça a música e coloque na sua linha do tempo.</p>
+    <button class="pri" id="ler">Ler carta</button>
+    <button id="entrar" hidden>Entrar com Spotify Premium</button>
+    <p id="conta" hidden>Spotify Premium conectado. <button id="sair">Sair</button></p>
+    <button id="instalar" hidden>Instalar no celular</button>
+  </section>
+  <section id="camera" hidden>
+    <p>Aponte para o QR Code da carta.</p>
+    <video id="v" playsinline muted></video>
+    <button id="cancelar">Cancelar</button>
+  </section>
+  <section id="tocar" hidden>
+    <p id="dica">Que música é essa?</p>
+    <div id="carta" hidden><strong id="cArtista"></strong><b id="cAno"></b><span id="cMusica"></span></div>
+    <div id="janela"></div>
+    <button id="revelar">Revelar música</button>
+    <button class="pri" id="proxima">Próxima carta</button>
+  </section>
+  <p id="erro" role="alert"></p>
+</main>
+<script src="jsQR.js"></script>
+<script src="spotify.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const CORES = { 1950: '#f2b8a0', 1960: '#f6c667', 1970: '#e8a04c', 1980: '#f29bb5', 1990: '#8fc9b9', 2000: '#93b7e3', 2010: '#b9a5e2', 2020: '#c5d86d' };
+const v = $('v'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+let fluxo = null, vez = 0, atual = null;
+const cartas = fetch('cartas.json').then(r => r.json()).catch(() => ({}));
+
+function tela(nome) { for (const s of ['inicio', 'camera', 'tocar']) $(s).hidden = s !== nome; }
+function parar() { vez++; if (fluxo) fluxo.getTracks().forEach(t => t.stop()); fluxo = null; }
+
+async function ler() {
+  parar(); const minha = vez;
+  $('erro').textContent = ''; $('janela').replaceChildren(); Premium.parar();
+  if (!navigator.mediaDevices) { tela('inicio'); $('erro').textContent = 'A câmera só funciona com endereço https://'; return; }
+  tela('camera');
+  try {
+    const f = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } });
+    if (minha !== vez) { f.getTracks().forEach(t => t.stop()); return; }   // cancelou enquanto a câmera abria
+    fluxo = f; v.srcObject = f; await v.play(); quadro(minha);
+  } catch (e) {
+    if (minha !== vez) return;
+    parar(); tela('inicio'); $('erro').textContent = 'Não consegui abrir a câmera. Libere a permissão e tente de novo.';
+  }
+}
+function quadro(minha) {
+  if (minha !== vez) return;
+  if (v.videoWidth) {
+    const l = Math.min(v.videoWidth, v.videoHeight), d = Math.min(l, 640);
+    cv.width = cv.height = d;
+    cx.drawImage(v, (v.videoWidth - l) / 2, (v.videoHeight - l) / 2, l, l, 0, 0, d, d);
+    const r = jsQR(cx.getImageData(0, 0, d, d).data, d, d, { inversionAttempts: 'dontInvert' });
+    const m = r && r.data.match(/(?:\/track\/|#)([A-Za-z0-9]{22})(?![A-Za-z0-9])/);
+    if (m) { parar(); if (navigator.vibrate) navigator.vibrate(60); abrir(m[1]); return; }
+    $('erro').textContent = r && r.data ? 'Esse QR Code não é uma carta do jogo.' : '';
+  }
+  setTimeout(quadro, 120, minha);
+}
+function abrir(id) {
+  parar(); Premium.parar(); atual = id; $('erro').textContent = '';
+  if (Premium.logado) playInteira(id); else previa(id);
+  $('tocar').className = ''; $('carta').hidden = true;
+  $('revelar').hidden = false; $('dica').textContent = 'Que música é essa?';
+  tela('tocar');
+}
+function previa(id) {
+  const f = document.createElement('iframe');
+  f.src = 'https://open.spotify.com/embed/track/' + id; f.title = 'Tocar música'; f.allow = 'autoplay; encrypted-media';
+  $('janela').className = ''; $('janela').replaceChildren(f);
+}
+// Conta Premium: botão próprio e música inteira. Se falhar, cai na prévia.
+function playInteira(id) {
+  const b = document.createElement('button'); let comecou = false; b.id = 'play';
+  const icone = tocando => {
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (tocando ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z') + '"/></svg>';
+    b.setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
+  };
+  icone(false); Premium.aoMudar = t => { if (id === atual && comecou) icone(t); };
+  b.onclick = async () => {
+    if (b.getAttribute('aria-busy') === 'true') return;
+    if (comecou) return Premium.alternar();
+    b.setAttribute('aria-busy', 'true');
+    try { await Premium.tocar(id); comecou = true; if (b.isConnected) icone(true); else Premium.parar(); }
+    catch (e) { if (b.isConnected) { previa(id); $('erro').textContent = e.message + ' Usando a prévia.'; } }
+    b.setAttribute('aria-busy', 'false');
+  };
+  $('janela').className = 'premium'; $('janela').replaceChildren(b);
+}
+function conta() { $('entrar').hidden = !Premium.disponivel || Premium.logado; $('conta').hidden = !Premium.logado; }
+$('entrar').onclick = () => Premium.entrar();
+$('sair').onclick = () => { Premium.sair(); conta(); };
+async function revelar() {
+  const id = atual, c = (await cartas)[id]; if (id !== atual) return;
+  if (c) {
+    $('cAno').textContent = c[0]; $('cMusica').textContent = c[1]; $('cArtista').textContent = c[2];
+    $('carta').style.background = CORES[Math.floor(c[0] / 10) * 10] || '#d8d4c8';
+  }
+  $('carta').hidden = !c; $('tocar').className = 'revelada'; $('revelar').hidden = true;
+  $('dica').textContent = c ? 'E aí, acertou?' : 'Confira o ano no verso da carta.';
+}
+// Carta lida pela câmera comum: o endereço chega com #código
+function pelaUrl() {
+  const m = location.hash.match(/^#([A-Za-z0-9]{22})$/); if (!m) return;
+  history.replaceState(null, '', location.pathname); abrir(m[1]);
+}
+addEventListener('hashchange', pelaUrl);
+document.addEventListener('visibilitychange', () => { if (document.hidden && fluxo) { parar(); tela('inicio'); } });
+$('ler').onclick = $('proxima').onclick = ler;
+$('cancelar').onclick = () => { parar(); $('erro').textContent = ''; tela('inicio'); };
+$('revelar').onclick = revelar;
+
+// Instalação: Android tem botão; no iPhone é pelo menu Compartilhar
+let pedido;
+const instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; $('instalar').hidden = false; });
+addEventListener('appinstalled', () => $('instalar').hidden = true);
+if (/iPhone|iPad/.test(navigator.userAgent) && !instalado) $('instalar').hidden = false;
+$('instalar').onclick = async () => {
+  if (pedido) { pedido.prompt(); await pedido.userChoice; pedido = null; $('instalar').hidden = true; }
+  else $('erro').textContent = 'No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.';
+};
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+Premium.iniciar().catch(e => $('erro').textContent = e.message).finally(() => { conta(); pelaUrl(); });
+</script>
+</body>
+</html>

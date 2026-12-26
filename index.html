@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu Hit</title>
+<link rel="stylesheet" href="libs/app.css">
+</head>
+<body>
+<aside>
+  <h1>Meu Hit</h1>
+  <nav id="lista" aria-label="Baralhos"></nav>
+  <button id="novo" class="sec">Novo baralho</button>
+</aside>
+<main>
+  <p id="aviso" role="status" hidden></p>
+  <div id="tela" hidden>
+    <header>
+      <label class="nome">Nome do baralho<input id="nome" maxlength="24"></label>
+      <label>Cor<input type="color" id="cor"></label>
+      <button id="excluir" class="txt">Excluir baralho</button>
+    </header>
+
+    <section class="caixa">
+      <h2>Adicionar músicas</h2>
+      <form id="fadd">
+        <label>Links do Spotify, um por linha (música ou playlist)
+          <textarea id="links" rows="3" placeholder="https://open.spotify.com/track/..."></textarea></label>
+        <button id="add">Adicionar</button>
+      </form>
+      <p id="andamento" role="status"></p>
+      <ul id="falhas"></ul>
+    </section>
+
+    <section class="caixa">
+      <h2>Imprimir</h2>
+      <div class="opcoes">
+        <label>O que imprimir<select id="oque"><option value="novas">Só as novas, de todos os baralhos</option><option value="tudo">Todos os baralhos</option><option value="todas">Só este baralho</option><option value="marcadas">Só as marcadas</option></select></label>
+        <label>Tamanho<select id="tam"><option value="65">65 mm (12 por folha)</option><option value="60">60 mm (12 por folha)</option><option value="50">50 mm (20 por folha)</option></select></label>
+        <label>Verso<select id="virar"><option value="longa">Virar na borda longa</option><option value="curta">Virar na borda curta</option></select></label>
+        <label>Ajuste do verso, lado (mm)<input type="number" id="dx" value="0" step="0.5"></label>
+        <label>Ajuste do verso, altura (mm)<input type="number" id="dy" value="0" step="0.5"></label>
+      </div>
+      <label>Endereço do app no celular<input type="url" id="endereco" placeholder="https://seu-usuario.github.io/meu-hit/player/"></label>
+      <p id="dicaend" class="dica"></p>
+      <label class="check"><input type="checkbox" id="unicas" checked> Pular músicas repetidas</label>
+      <p id="conta"></p>
+      <div class="acoes"><button id="pdf">Gerar PDF</button><button id="teste" class="sec">Folha de teste</button></div>
+      <p id="feito" role="status"></p>
+      <details id="hist"><summary></summary><ul id="impressoes"></ul></details>
+    </section>
+
+    <section>
+      <div class="barra">
+        <label class="busca">Buscar<input type="search" id="busca" placeholder="Música, artista ou ano"></label>
+        <label class="check"><input type="checkbox" id="soconf"> <span id="nconf"></span></label>
+      </div>
+      <div class="rolagem"><table>
+        <thead><tr><th><input type="checkbox" id="todas" aria-label="Marcar todas as visíveis"></th><th>Ano</th><th>Música</th><th>Artista</th><th></th></tr></thead>
+        <tbody id="tb"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<script src="libs/jspdf.umd.min.js"></script>
+<script src="libs/qrcode.js"></script>
+<script src="libs/fontes.js"></script>
+<script src="libs/cartas.js"></script>
+<script src="libs/app.js"></script>
+</body>
+</html>
