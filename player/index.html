@@ -33,6 +33,10 @@ legend{padding:0;margin:0 auto 10px;font-size:16px}
 #explica{font-size:16px;margin:12px 0 6px;min-height:2.9em}
 #comecar{height:min(56vh,360px);border:0;border-radius:28px;background:#c8431c;font-size:22px;font-weight:500}
 #comecar b{display:block;font-size:56px;font-weight:900;line-height:1.15}
+#tocar{display:flex;flex-direction:column;align-items:center}
+#tocar .pri{order:1;min-height:150px;border-radius:24px;font-size:30px}
+#tocar button:not(.pri){order:2}
+#abrir:not(.pri),#proxima:not(.pri){width:auto;padding:12px 24px;font-size:16px}
 #play{width:180px;height:180px;margin:36px auto;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#c8431c}
 #play svg{width:80px;height:80px;fill:currentColor;display:block}
 #play:disabled{opacity:.45}
@@ -95,9 +99,9 @@ legend{padding:0;margin:0 auto 10px;font-size:16px}
   <p id="erro" role="alert"></p>
 </main>
 <script src="jsQR.js"></script>
-<script src="deezer.js?v=3.3"></script>
+<script src="deezer.js?v=3.4"></script>
 <script>
-const VERSAO = '3.3';                                          // mudar aqui, no ?v= do deezer.js e no versao.json a cada publicação
+const VERSAO = '3.4';                                          // mudar aqui, no ?v= do deezer.js e no versao.json a cada publicação
 const $ = id => document.getElementById(id);
 const v = $('v'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
 let fluxo = null, vez = 0, atual = null, relogio;
