@@ -20,6 +20,7 @@ const Trecho = (() => {
     const t = norm(base(x.title)), alvo = norm(base(musica)), a = norm(x.artist.name), b = norm(artista);
     if (!x.preview || !(t === alvo || (alvo.length > 4 && t.startsWith(alvo)) || (t.length > 4 && alvo.startsWith(t)))) return -1;
     if (!(a === b || (b.length > 2 && a.includes(b)) || (a.length > 2 && b.includes(a)))) return -1;
+    if (/tribute|karaoke|cover|made famous/i.test(x.artist.name) && a !== b) return -1;      // banda cover não vale
     const extra = x.title + ' ' + (x.title_version || '');
     return (t === alvo ? 20 : 5) + (a === b ? 10 : 0) - (OUTRA.test(extra) && !OUTRA.test(musica) ? 15 : 0) - (/\blive\b|ao vivo|karaoke|tribute/i.test(x.album?.title || '') ? 8 : 0);
   }
