@@ -172,10 +172,3 @@ function salvarConfig(string $endereco): array {
     if (file_put_contents(CONFIG, json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n") === false) throw new Aviso('Não consegui gravar o config.json');
     return $c;
 }
-
-/** Atualiza a lista que o app do celular usa para revelar a música. */
-function exportarPlayer(): void {
-    $r = [];
-    foreach (listar() as $b) foreach ($b['musicas'] as $m) $r[$m['id']] = [$m['ano'], $m['musica'], $m['artista']];
-    file_put_contents(__DIR__ . '/player/cartas.json', json_encode((object) $r, JSON_UNESCAPED_UNICODE));
-}

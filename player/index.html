@@ -24,11 +24,8 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
 /* Mostra só o botão de play do player do Spotify (320x80, botão em 293x56), ampliado 6x */
 #janela{position:relative;width:180px;height:180px;border-radius:50%;overflow:hidden;margin:36px auto;background:#fff}
 #janela iframe{position:absolute;border:0;width:320px;height:80px;transform-origin:0 0;transform:scale(6);left:-1670px;top:-248px}
-.revelada #janela{width:320px;height:80px;max-width:100%;border-radius:12px;background:none;margin:20px auto}
-.revelada #janela iframe{transform:none;left:0;top:0}
-#carta{color:#1d1a2b;border-radius:20px;padding:26px 20px;overflow-wrap:anywhere}
-#carta strong,#carta span{display:block;font-size:21px;line-height:1.3}
-#carta b{display:block;font-size:84px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
+/* Fora da tela, mas ativo: a música continua enquanto a câmera lê a próxima carta */
+.fora{position:fixed;left:-9999px;top:0;width:320px}
 #erro{color:#ffc2ad;margin:16px 0 0}
 #erro:empty{display:none}
 #instalar{font-size:16px}
@@ -37,8 +34,6 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
 #play{width:100%;height:100%;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#c8431c}
 #play svg{width:76px;height:76px;fill:currentColor}
 #play[aria-busy=true]{opacity:.5}
-.revelada #janela.premium{width:80px;height:80px;border-radius:50%}
-.revelada #play svg{width:36px;height:36px}
 </style>
 </head>
 <body>
@@ -59,9 +54,7 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
   </section>
   <section id="tocar" hidden>
     <p id="dica">Que música é essa?</p>
-    <div id="carta" hidden><strong id="cArtista"></strong><b id="cAno"></b><span id="cMusica"></span></div>
     <div id="janela"></div>
-    <button id="revelar">Revelar música</button>
     <button class="pri" id="proxima">Próxima carta</button>
   </section>
   <p id="erro" role="alert"></p>
@@ -70,18 +63,26 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
 <script src="spotify.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const CORES = { 1950: '#f2b8a0', 1960: '#f6c667', 1970: '#e8a04c', 1980: '#f29bb5', 1990: '#8fc9b9', 2000: '#93b7e3', 2010: '#b9a5e2', 2020: '#c5d86d' };
 const v = $('v'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
-let fluxo = null, vez = 0, atual = null;
-const cartas = fetch('cartas.json').then(r => r.json()).catch(() => ({}));
+let fluxo = null, vez = 0, atual = null, controle = null, fim = false;
+// Player de prévia do Spotify, na versão que aceita comando para tocar
+const api = new Promise(ok => {
+  window.onSpotifyIframeApiReady = ok;
+  const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.onerror = () => ok(null); document.head.append(s);
+  setTimeout(ok, 8000, null);
+});
 
-function tela(nome) { for (const s of ['inicio', 'camera', 'tocar']) $(s).hidden = s !== nome; }
+function tela(nome) {
+  for (const s of ['inicio', 'camera']) $(s).hidden = s !== nome;
+  $('tocar').hidden = !atual; $('tocar').className = nome === 'tocar' ? '' : 'fora'; $('tocar').inert = nome !== 'tocar';
+}
+const voltar = () => tela(atual ? 'tocar' : 'inicio');
 function parar() { vez++; if (fluxo) fluxo.getTracks().forEach(t => t.stop()); fluxo = null; }
 
 async function ler() {
   parar(); const minha = vez;
-  $('erro').textContent = ''; $('janela').replaceChildren(); Premium.parar();
-  if (!navigator.mediaDevices) { tela('inicio'); $('erro').textContent = 'A câmera só funciona com endereço https://'; return; }
+  $('erro').textContent = ''; Premium.preparar();
+  if (!navigator.mediaDevices) { voltar(); $('erro').textContent = 'A câmera só funciona com endereço https://'; return; }
   tela('camera');
   try {
     const f = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } });
@@ -89,7 +90,7 @@ async function ler() {
     fluxo = f; v.srcObject = f; await v.play(); quadro(minha);
   } catch (e) {
     if (minha !== vez) return;
-    parar(); tela('inicio'); $('erro').textContent = 'Não consegui abrir a câmera. Libere a permissão e tente de novo.';
+    parar(); voltar(); $('erro').textContent = 'Não consegui abrir a câmera. Libere a permissão e tente de novo.';
   }
 }
 function quadro(minha) {
@@ -106,57 +107,70 @@ function quadro(minha) {
   setTimeout(quadro, 120, minha);
 }
 function abrir(id) {
-  parar(); Premium.parar(); atual = id; $('erro').textContent = '';
-  if (Premium.logado) playInteira(id); else previa(id);
-  $('tocar').className = ''; $('carta').hidden = true;
-  $('revelar').hidden = false; $('dica').textContent = 'Que música é essa?';
+  parar(); atual = id; $('erro').textContent = '';
+  $('dica').textContent = 'Carregando a música…';
   tela('tocar');
+  if (Premium.logado) playInteira(id); else previa(id);
 }
-function previa(id) {
-  const f = document.createElement('iframe');
-  f.src = 'https://open.spotify.com/embed/track/' + id; f.title = 'Tocar música'; f.allow = 'autoplay; encrypted-media';
-  $('janela').className = ''; $('janela').replaceChildren(f);
+const tocando = () => $('dica').textContent = 'Que música é essa?';
+function largarPrevia() {
+  if (controle) try { controle.destroy(); } catch { /* já saiu da tela */ }
+  controle = null;
+}
+async function previa(id) {
+  const a = await api; if (id !== atual) return;
+  // O navegador pode barrar o som automático; aí o botão de play continua valendo
+  setTimeout(() => { if (id === atual && $('dica').textContent.startsWith('Carregando')) $('dica').textContent = 'Toque no play para ouvir.'; }, 5000);
+  $('janela').className = '';
+  if (controle) { fim = false; controle.loadUri('spotify:track:' + id); controle.play(); return; }   // mesmo player, só troca a música
+  if (!a) {
+    const f = document.createElement('iframe');
+    f.src = 'https://open.spotify.com/embed/track/' + id; f.title = 'Tocar música'; f.allow = 'autoplay; encrypted-media';
+    $('janela').replaceChildren(f); return;
+  }
+  const lugar = document.createElement('div'); $('janela').replaceChildren(lugar);
+  a.createController(lugar, { uri: 'spotify:track:' + id, width: 320, height: 80 }, c => {
+    if (!lugar.isConnected && !$('janela').querySelector('iframe')) return c.destroy();
+    controle = c;
+    if (id !== atual) c.loadUri('spotify:track:' + atual);      // leu outra carta enquanto o player abria
+    c.addListener('ready', () => c.play());
+    c.addListener('playback_update', e => {
+      const { isPaused, position, duration } = e.data;
+      if (!isPaused) { fim = false; tocando(); }
+      else if (!fim && duration && duration - position < 700) { fim = true; c.seek(0); c.play(); }    // acabou: começa de novo
+    });
+  });
 }
 // Conta Premium: botão próprio e música inteira. Se falhar, cai na prévia.
 function playInteira(id) {
   const b = document.createElement('button'); let comecou = false; b.id = 'play';
-  const icone = tocando => {
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (tocando ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z') + '"/></svg>';
-    b.setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
+  const icone = som => {
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (som ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z') + '"/></svg>';
+    b.setAttribute('aria-label', som ? 'Pausar' : 'Tocar');
   };
-  icone(false); Premium.aoMudar = t => { if (id === atual && comecou) icone(t); };
-  b.onclick = async () => {
+  largarPrevia(); icone(false); Premium.aoMudar = t => { if (id === atual && comecou) icone(t); };
+  const comecar = async () => {
     if (b.getAttribute('aria-busy') === 'true') return;
     if (comecou) return Premium.alternar();
     b.setAttribute('aria-busy', 'true');
-    try { await Premium.tocar(id); comecou = true; if (b.isConnected) icone(true); else Premium.parar(); }
-    catch (e) { if (b.isConnected) { previa(id); $('erro').textContent = e.message + ' Usando a prévia.'; } }
+    try { await Premium.tocar(id); comecou = true; if (b.isConnected) { icone(true); tocando(); } }
+    catch (e) { if (b.isConnected) { Premium.parar(); b.remove(); previa(id); $('erro').textContent = e.message + ' Usando a prévia.'; } }
     b.setAttribute('aria-busy', 'false');
   };
-  $('janela').className = 'premium'; $('janela').replaceChildren(b);
+  b.onclick = comecar; $('janela').className = 'premium'; $('janela').replaceChildren(b); comecar();
 }
 function conta() { $('entrar').hidden = !Premium.disponivel || Premium.logado; $('conta').hidden = !Premium.logado; }
 $('entrar').onclick = () => Premium.entrar();
 $('sair').onclick = () => { Premium.sair(); conta(); };
-async function revelar() {
-  const id = atual, c = (await cartas)[id]; if (id !== atual) return;
-  if (c) {
-    $('cAno').textContent = c[0]; $('cMusica').textContent = c[1]; $('cArtista').textContent = c[2];
-    $('carta').style.background = CORES[Math.floor(c[0] / 10) * 10] || '#d8d4c8';
-  }
-  $('carta').hidden = !c; $('tocar').className = 'revelada'; $('revelar').hidden = true;
-  $('dica').textContent = c ? 'E aí, acertou?' : 'Confira o ano no verso da carta.';
-}
 // Carta lida pela câmera comum: o endereço chega com #código
 function pelaUrl() {
   const m = location.hash.match(/^#([A-Za-z0-9]{22})$/); if (!m) return;
   history.replaceState(null, '', location.pathname); abrir(m[1]);
 }
 addEventListener('hashchange', pelaUrl);
-document.addEventListener('visibilitychange', () => { if (document.hidden && fluxo) { parar(); tela('inicio'); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && fluxo) { parar(); voltar(); } });
 $('ler').onclick = $('proxima').onclick = ler;
-$('cancelar').onclick = () => { parar(); $('erro').textContent = ''; tela('inicio'); };
-$('revelar').onclick = revelar;
+$('cancelar').onclick = () => { parar(); $('erro').textContent = ''; voltar(); };
 
 // Instalação: Android tem botão; no iPhone é pelo menu Compartilhar
 let pedido;

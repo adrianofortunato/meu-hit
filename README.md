@@ -13,4 +13,4 @@ Jogo de cartas musical caseiro, só para uso pessoal: leia o QR Code, ouça a m�
 - `player/`: o app do celular, publicado pelo GitHub Pages.
 - `player/config.json`: Client ID do Spotify, para tocar músicas inteiras com conta Premium.
 
-Músicas novas aparecem no app depois de um push.
+O app toca qualquer carta pelo código que está no QR, então músicas novas funcionam sem publicar de novo.

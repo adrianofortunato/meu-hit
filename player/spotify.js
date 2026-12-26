@@ -54,8 +54,9 @@ const Premium = (() => {
       s.onerror = () => { sdk = null; erro(new Error('Não consegui carregar o player do Spotify.')); }; document.head.append(s);
     });
   }
-  async function conectar() {
-    if (aparelho) return;
+  let conexao;
+  const conectar = () => aparelho ? Promise.resolve() : conexao ||= ligar().finally(() => conexao = null);
+  async function ligar() {
     await prazo(carregar(), 12000, 'O player do Spotify demorou demais.');
     if (player) player.disconnect();
     player = new Spotify.Player({ name: 'Meu Hit', volume: 1, getOAuthToken: cb => token().then(cb, () => {}) });
@@ -66,20 +67,42 @@ const Premium = (() => {
       player.addListener('authentication_error', () => erro(new Error('O login do Spotify expirou. Entre de novo.')));
       player.addListener('initialization_error', () => erro(new Error('Este navegador não toca Spotify Premium.')));
     });
-    player.addListener('player_state_changed', s => aoMudar(!!s && !s.paused));
+    player.addListener('player_state_changed', s => { soando = !!s && !s.paused; aoMudar(soando); });
     player.activateElement(); player.connect();               // precisa acontecer dentro do toque do dedo
     await prazo(pronto, 12000, 'O Spotify não conectou.');
+  }
+  // Transição: a atual some, a próxima entra subindo. No iPhone o volume é travado pelo sistema e a troca é direta.
+  let volume = 1, rampa = 0, soando = false;
+  async function transicao(alvo, ms) {
+    const minha = ++rampa, inicio = volume, t0 = performance.now();
+    while (minha === rampa) {
+      const p = Math.min(1, (performance.now() - t0) / ms);
+      volume = inicio + (alvo - inicio) * p;
+      player.setVolume(Math.max(volume, 0.0001)).catch(() => {});
+      if (p === 1) return;
+      await new Promise(ok => setTimeout(ok, 60));
+    }
   }
   async function tocar(id) {
     if (player) player.activateElement();
     await conectar();
+    if (soando) await transicao(0, 800);
+    else { rampa++; volume = 0; await player.setVolume(0.0001).catch(() => {}); }
+    try { await pedirMusica(id); soando = true; }
+    finally { transicao(1, 1200); }
+  }
+  async function pedirMusica(id) {
     const pedir = async () => fetch('https://api.spotify.com/v1/me/player/play?device_id=' + aparelho, { method: 'PUT', headers: { Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json' }, body: JSON.stringify({ uris: ['spotify:track:' + id] }) });
     let r = await pedir();
     if (r.status === 404) { await new Promise(ok => setTimeout(ok, 1200)); r = await pedir(); }   // aparelho recém-criado demora a aparecer
     if (!r.ok) falha(r.status === 403 ? 'O Spotify recusou. Confira se a conta é Premium e está liberada no painel.' : 'O Spotify não tocou (erro ' + r.status + ').');
+    // Repete a música até a próxima carta; se isso falhar, ela só toca uma vez
+    fetch('https://api.spotify.com/v1/me/player/repeat?state=track&device_id=' + aparelho, { method: 'PUT', headers: { Authorization: 'Bearer ' + await token() } }).catch(() => {});
   }
   return {
     iniciar, entrar, sair, tocar,
+    // Chamado no toque em Ler carta: libera o som para a música começar sozinha depois do scan
+    preparar() { if (clientId && sessao) { if (player) player.activateElement(); conectar().catch(() => {}); } },
     alternar: () => player.togglePlay(), parar: () => player && aparelho && player.pause().catch(() => {}),
     set aoMudar(f) { aoMudar = f; }, get disponivel() { return !!clientId; }, get logado() { return !!(clientId && sessao); }
   };
