@@ -31,6 +31,8 @@ legend{padding:0;margin:0 auto 10px;font-size:16px}
 .modos label:has(:checked){background:#fff;color:#1d1a2b}
 .modos label:has(:focus-visible){outline:3px solid #f6c667;outline-offset:3px}
 #explica{font-size:16px;margin:12px 0 6px;min-height:2.9em}
+#comecar{height:min(56vh,360px);border:0;border-radius:28px;background:#c8431c;font-size:22px;font-weight:500}
+#comecar b{display:block;font-size:56px;font-weight:900;line-height:1.15}
 #play{width:180px;height:180px;margin:36px auto;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#c8431c}
 #play svg{width:80px;height:80px;fill:currentColor;display:block}
 #play:disabled{opacity:.45}
@@ -65,6 +67,11 @@ legend{padding:0;margin:0 auto 10px;font-size:16px}
     <video id="v" playsinline muted></video>
     <button id="cancelar">Cancelar</button>
   </section>
+  <section id="pronta" hidden>
+    <p>Carta lida!</p>
+    <button id="comecar"><b>Tocar</b>e vire o celular</button>
+    <button id="outra">Ler outra carta</button>
+  </section>
   <section id="contagem" hidden>
     <p>Vire o celular! O Spotify vai abrir e tocar.</p>
     <p id="numero" role="timer"></p>
@@ -88,9 +95,9 @@ legend{padding:0;margin:0 auto 10px;font-size:16px}
   <p id="erro" role="alert"></p>
 </main>
 <script src="jsQR.js"></script>
-<script src="deezer.js?v=3.2"></script>
+<script src="deezer.js?v=3.3"></script>
 <script>
-const VERSAO = '3.2';                                          // mudar aqui, no ?v= do deezer.js e no versao.json a cada publicação
+const VERSAO = '3.3';                                          // mudar aqui, no ?v= do deezer.js e no versao.json a cada publicação
 const $ = id => document.getElementById(id);
 const v = $('v'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
 let fluxo = null, vez = 0, atual = null, relogio;
@@ -101,14 +108,14 @@ let jeito = 0; try { jeito = +localStorage.getItem('meu-hit-jeito') % JEITOS.len
 // Modo de jogo: 'trecho' (30 s no app, nome escondido) ou 'inteira' (abre o Spotify, celular virado)
 let modo = 'inteira', ultima = 'tocar'; try { if (localStorage.getItem('meu-hit-modo') === 'trecho') modo = 'trecho'; } catch { /* navegação privada */ }
 const cartas = fetch('cartas.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
-const EXPLICA = { trecho: 'Toca um trecho aqui no app, com o nome escondido.', inteira: 'Abre o Spotify e toca do começo. Vire o celular na contagem.' };
+const EXPLICA = { trecho: 'Toca um trecho aqui no app, com o nome escondido.', inteira: 'Abre o Spotify e toca do começo. Toque em Tocar e vire o celular.' };
 function mostrarModo() { document.querySelector(`[name=modo][value=${modo}]`).checked = true; $('explica').textContent = EXPLICA[modo]; }
 document.querySelectorAll('[name=modo]').forEach(i => i.onchange = () => { modo = i.value; mostrarModo(); try { localStorage.setItem('meu-hit-modo', modo); } catch { /* segue só nesta vez */ } });
 mostrarModo();
 
 function tela(nome) {
-  for (const s of ['inicio', 'camera', 'contagem', 'tocar', 'som']) $(s).hidden = s !== nome;
-  if (nome === 'tocar' || nome === 'som') ultima = nome;
+  for (const s of ['inicio', 'camera', 'pronta', 'contagem', 'tocar', 'som']) $(s).hidden = s !== nome;
+  if (nome === 'pronta' || nome === 'tocar' || nome === 'som') ultima = nome;
 }
 const voltar = () => tela(atual ? ultima : 'inicio');
 function parar() { vez++; clearTimeout(relogio); if (fluxo) fluxo.getTracks().forEach(t => t.stop()); fluxo = null; }
@@ -142,7 +149,8 @@ function quadro(minha) {
 }
 function abrir(id) {
   parar(); atual = id; $('erro').textContent = '';
-  if (modo === 'trecho') tocarTrecho(id); else contar();
+  // O Android só abre outro app sem perguntar logo depois de um toque, por isso a contagem começa no botão
+  if (modo === 'trecho') tocarTrecho(id); else { Trecho.parar(); tela('pronta'); }
 }
 function contar() {
   let n = 3; tela('contagem');
@@ -182,7 +190,8 @@ async function tocarTrecho(id) {
 }
 $('play').onclick = () => { const p = Trecho.alternar(); if (p) p.then(() => $('dicasom').textContent = 'Que música é essa?', () => {}); };
 $('inteira').onclick = () => { parar(); contar(); };
-$('proximasom').onclick = ler;
+$('proximasom').onclick = $('outra').onclick = ler;
+$('comecar').onclick = contar;
 document.querySelectorAll('.sair').forEach(b => b.onclick = () => { parar(); Trecho.parar(); atual = null; $('erro').textContent = ''; tela('inicio'); });
 $('parar').onclick = () => { parar(); atual = null; tela('inicio'); };
 $('jeito').onclick = () => {
