@@ -1,6 +1,6 @@
 // Guarda o app no celular. Busca sempre a versão nova e usa a guardada se a rede falhar.
 const NOME = 'meu-hit';
-const ARQUIVOS = ['./', 'jsQR.js', 'spotify.js', 'config.json', 'manifest.webmanifest', 'icone-192.png'];
+const ARQUIVOS = ['./', 'jsQR.js', 'manifest.webmanifest', 'icone-192.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NOME).then(c => c.addAll(ARQUIVOS))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

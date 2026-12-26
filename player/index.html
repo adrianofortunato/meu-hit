@@ -21,20 +21,12 @@ button.pri{background:#c8431c;border-color:#c8431c}
 :focus-visible{outline:3px solid #f6c667;outline-offset:3px}
 video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#000;display:block}
 .logo{width:96px;height:96px;border-radius:22px;margin-bottom:20px}
-/* Mostra só o botão de play do player do Spotify (320x80, botão em 293x56), ampliado 6x */
-#janela{position:relative;width:180px;height:180px;border-radius:50%;overflow:hidden;margin:36px auto;background:#fff}
-#janela iframe{position:absolute;border:0;width:320px;height:80px;transform-origin:0 0;transform:scale(6);left:-1670px;top:-248px}
-/* Fora da tela, mas ativo: a música continua enquanto a câmera lê a próxima carta */
-.fora{position:fixed;left:-9999px;top:0;width:320px}
+#numero{font-size:120px;font-weight:900;line-height:1;margin:24px 0}
+#jeito{font-size:15px;font-weight:400;border:0;text-decoration:underline;padding:12px}
 #erro{color:#ffc2ad;margin:16px 0 0}
 #erro:empty{display:none}
 #instalar{font-size:16px}
 #versao{margin:28px 0 0;font-size:14px;color:#c9c5d6}
-#conta{margin:20px 0 0;font-size:16px}
-#sair{display:inline;width:auto;padding:8px;margin:0;border:0;text-decoration:underline;font-weight:400}
-#play{width:100%;height:100%;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#c8431c}
-#play svg{width:76px;height:76px;fill:currentColor}
-#play[aria-busy=true]{opacity:.5}
 </style>
 </head>
 <body>
@@ -44,8 +36,6 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
     <h1>Meu Hit</h1>
     <p>Leia a carta, ouça a música e coloque na sua linha do tempo.</p>
     <button class="pri" id="ler">Ler carta</button>
-    <button id="entrar" hidden>Entrar com Spotify Premium</button>
-    <p id="conta" hidden>Spotify Premium conectado. <button id="sair">Sair</button></p>
     <button id="instalar" hidden>Instalar no celular</button>
     <p id="versao"></p>
   </section>
@@ -54,37 +44,36 @@ video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#
     <video id="v" playsinline muted></video>
     <button id="cancelar">Cancelar</button>
   </section>
+  <section id="contagem" hidden>
+    <p>Esconda a tela! O Spotify vai abrir e tocar.</p>
+    <p id="numero" role="timer"></p>
+    <button id="parar">Cancelar</button>
+  </section>
   <section id="tocar" hidden>
-    <p id="dica">Que música é essa?</p>
-    <div id="janela"></div>
-    <button class="pri" id="proxima">Próxima carta</button>
+    <p id="dica"></p>
+    <button class="pri" id="abrir"></button>
+    <button id="proxima">Próxima carta</button>
+    <button id="jeito">Abriu, mas não tocou sozinho?</button>
   </section>
   <p id="erro" role="alert"></p>
 </main>
 <script src="jsQR.js"></script>
-<script src="spotify.js"></script>
 <script>
-const VERSAO = '1.2';                                          // mudar aqui e no versao.json a cada publicação
+const VERSAO = '2.0';                                          // mudar aqui e no versao.json a cada publicação
 const $ = id => document.getElementById(id);
 const v = $('v'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
-let fluxo = null, vez = 0, atual = null, controle = null, fim = false;
-// Player de prévia do Spotify, na versão que aceita comando para tocar
-const api = new Promise(ok => {
-  window.onSpotifyIframeApiReady = ok;
-  const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.onerror = () => ok(null); document.head.append(s);
-  setTimeout(ok, 8000, null);
-});
+let fluxo = null, vez = 0, atual = null, relogio;
+// Formas de abrir a música no Spotify do celular. Usa a que funcionou por último neste aparelho.
+const JEITOS = [id => 'spotify:track:' + id + ':play', id => 'spotify:track:' + id, id => 'https://open.spotify.com/track/' + id + '?go=1&play=true'];
+let jeito = 0; try { jeito = +localStorage.getItem('meu-hit-jeito') % JEITOS.length || 0; } catch { /* navegação privada */ }
 
-function tela(nome) {
-  for (const s of ['inicio', 'camera']) $(s).hidden = s !== nome;
-  $('tocar').hidden = !atual; $('tocar').className = nome === 'tocar' ? '' : 'fora'; $('tocar').inert = nome !== 'tocar';
-}
+function tela(nome) { for (const s of ['inicio', 'camera', 'contagem', 'tocar']) $(s).hidden = s !== nome; }
 const voltar = () => tela(atual ? 'tocar' : 'inicio');
-function parar() { vez++; if (fluxo) fluxo.getTracks().forEach(t => t.stop()); fluxo = null; }
+function parar() { vez++; clearTimeout(relogio); if (fluxo) fluxo.getTracks().forEach(t => t.stop()); fluxo = null; }
 
 async function ler() {
   parar(); const minha = vez;
-  $('erro').textContent = ''; Premium.preparar();
+  $('erro').textContent = '';
   if (!navigator.mediaDevices) { voltar(); $('erro').textContent = 'A câmera só funciona com endereço https://'; return; }
   tela('camera');
   try {
@@ -111,60 +100,23 @@ function quadro(minha) {
 }
 function abrir(id) {
   parar(); atual = id; $('erro').textContent = '';
-  $('dica').textContent = 'Carregando a música…';
-  tela('tocar');
-  if (Premium.logado) playInteira(id); else previa(id);
+  let n = 3; tela('contagem');
+  const passo = () => { if (!n) return tocar(); $('numero').textContent = n--; relogio = setTimeout(passo, 1000); };
+  passo();
 }
-const tocando = () => $('dica').textContent = 'Que música é essa?';
-function largarPrevia() {
-  if (controle) try { controle.destroy(); } catch { /* já saiu da tela */ }
-  controle = null;
+function tocar() {
+  clearTimeout(relogio);
+  pronto('Toque para ouvir a música.', 'Tocar no Spotify');          // fica valendo se o celular não deixar abrir sozinho
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pronto('Já sabe onde ela entra na sua linha do tempo?', 'Tocar de novo'); }, { once: true });
+  location.href = JEITOS[jeito](atual);
 }
-async function previa(id) {
-  const a = await api; if (id !== atual) return;
-  // O navegador pode barrar o som automático; aí o botão de play continua valendo
-  setTimeout(() => { if (id === atual && $('dica').textContent.startsWith('Carregando')) $('dica').textContent = 'Toque no play para ouvir.'; }, 5000);
-  $('janela').className = '';
-  if (controle) { fim = false; controle.loadUri('spotify:track:' + id); controle.play(); return; }   // mesmo player, só troca a música
-  if (!a) {
-    const f = document.createElement('iframe');
-    f.src = 'https://open.spotify.com/embed/track/' + id; f.title = 'Tocar música'; f.allow = 'autoplay; encrypted-media';
-    $('janela').replaceChildren(f); return;
-  }
-  const lugar = document.createElement('div'); $('janela').replaceChildren(lugar);
-  a.createController(lugar, { uri: 'spotify:track:' + id, width: 320, height: 80 }, c => {
-    if (!lugar.isConnected && !$('janela').querySelector('iframe')) return c.destroy();
-    controle = c;
-    if (id !== atual) c.loadUri('spotify:track:' + atual);      // leu outra carta enquanto o player abria
-    c.addListener('ready', () => c.play());
-    c.addListener('playback_update', e => {
-      const { isPaused, position, duration } = e.data;
-      if (duration && position >= duration - 50) { if (!fim) { fim = true; c.restart(); } }    // acabou: começa de novo
-      else if (!isPaused) { fim = false; tocando(); }
-    });
-  });
-}
-// Conta Premium: botão próprio e música inteira. Se falhar, cai na prévia.
-function playInteira(id) {
-  const b = document.createElement('button'); let comecou = false; b.id = 'play';
-  const icone = som => {
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (som ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z') + '"/></svg>';
-    b.setAttribute('aria-label', som ? 'Pausar' : 'Tocar');
-  };
-  largarPrevia(); icone(false); Premium.aoMudar = t => { if (id === atual && comecou) icone(t); };
-  const comecar = async () => {
-    if (b.getAttribute('aria-busy') === 'true') return;
-    if (comecou) return Premium.alternar();
-    b.setAttribute('aria-busy', 'true');
-    try { await Premium.tocar(id); comecou = true; if (b.isConnected) { icone(true); tocando(); } }
-    catch (e) { if (b.isConnected) { Premium.parar(); b.remove(); previa(id); $('erro').textContent = e.message + ' Usando a prévia.'; } }
-    b.setAttribute('aria-busy', 'false');
-  };
-  b.onclick = comecar; $('janela').className = 'premium'; $('janela').replaceChildren(b); comecar();
-}
-function conta() { $('entrar').hidden = !Premium.disponivel || Premium.logado; $('conta').hidden = !Premium.logado; }
-$('entrar').onclick = () => Premium.entrar();
-$('sair').onclick = () => { Premium.sair(); conta(); };
+function pronto(texto, botao) { $('dica').textContent = texto; $('abrir').textContent = botao; const ouviu = botao === 'Tocar de novo'; $('abrir').className = ouviu ? '' : 'pri'; $('proxima').className = ouviu ? 'pri' : ''; tela('tocar'); }
+$('abrir').onclick = tocar;
+$('parar').onclick = () => { parar(); atual = null; tela('inicio'); };
+$('jeito').onclick = () => {
+  jeito = (jeito + 1) % JEITOS.length; try { localStorage.setItem('meu-hit-jeito', jeito); } catch { /* segue só nesta vez */ }
+  tocar();
+};
 // Carta lida pela câmera comum: o endereço chega com #código
 function pelaUrl() {
   const m = location.hash.match(/^#([A-Za-z0-9]{22})$/); if (!m) return;
@@ -191,12 +143,12 @@ $('versao').textContent = 'Versão ' + VERSAO;
 async function conferirVersao() {
   try {
     const nova = (await (await fetch('versao.json', { cache: 'no-store' })).json()).versao;
-    if (nova === VERSAO || atual || fluxo || sessionStorage.getItem('tentou') === nova) return;
+    if (nova === VERSAO || fluxo || !$('contagem').hidden || sessionStorage.getItem('tentou') === nova) return;
     sessionStorage.setItem('tentou', nova); location.reload();
   } catch { /* sem internet, segue com a versão que tem */ }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) conferirVersao(); });
-Premium.iniciar().catch(e => $('erro').textContent = e.message).finally(() => { conta(); pelaUrl(); conferirVersao(); });
+pelaUrl(); conferirVersao();
 </script>
 </body>
 </html>
