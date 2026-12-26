@@ -7,6 +7,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin || new URL(e.request.url).search) return;
   e.respondWith(fetch(e.request.url, { cache: 'no-cache' }).then(r => {
     if (r.ok) { const copia = r.clone(); e.waitUntil(caches.open(NOME).then(c => c.put(e.request, copia))); }
-    return r;
+    // Site fora do ar por um instante: abre a versão guardada
+    return r.ok ? r : caches.match(e.request, { ignoreSearch: true }).then(g => g || r);
   }).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });
